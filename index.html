@@ -3,401 +3,258 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>服部 隼世 | Junsei Hattori — Portfolio</title>
-  <meta name="description" content="服部 隼世 (Junsei Hattori) のポートフォリオサイト。中部大学大学院 工学研究科 機械知能研究室 M1。強化学習を用いたゼロショット異常検知におけるプロンプト自動探索。">
+  <title>服部 隼世 / Junsei Hattori</title>
+  <meta name="description" content="服部 隼世 (Junsei Hattori) — 中部大学大学院 工学研究科 機械知能研究室 M1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body data-lang="ja">
-  <!-- Header / Navigation -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#top" class="brand">
-        <span class="brand-mark" aria-hidden="true">JH</span>
-        <span class="brand-name">
-          <span class="lang-ja">服部 隼世</span>
-          <span class="lang-en">Junsei Hattori</span>
-        </span>
+  <div class="page">
+    <header class="site-header">
+      <a href="#top" class="site-title">
+        <span class="lang-ja">服部 隼世</span>
+        <span class="lang-en">Junsei Hattori</span>
       </a>
 
-      <nav class="nav-links" id="nav-links" aria-label="Main navigation">
-        <a href="#presentation">
-          <span class="lang-ja">学会発表</span>
-          <span class="lang-en">Presentation</span>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#presentations">
+          <span class="lang-ja">発表</span>
+          <span class="lang-en">Talks</span>
         </a>
         <a href="#about">
-          <span class="lang-ja">自己紹介・趣味</span>
+          <span class="lang-ja">自己紹介</span>
           <span class="lang-en">About</span>
         </a>
-        <a href="#timeline">
+        <a href="#education">
           <span class="lang-ja">経歴</span>
-          <span class="lang-en">Background</span>
+          <span class="lang-en">Education</span>
         </a>
-        <a href="#research">
-          <span class="lang-ja">研究・開発</span>
-          <span class="lang-en">Research</span>
-        </a>
-        <a href="#contact">
+        <a href="#links">
           <span class="lang-ja">連絡先</span>
           <span class="lang-en">Contact</span>
         </a>
+        <button type="button" id="lang-toggle" class="lang-btn" aria-label="Switch language">
+          <span class="lang-ja">EN</span>
+          <span class="lang-en">日本語</span>
+        </button>
       </nav>
+    </header>
 
-      <div class="header-actions">
-        <button type="button" id="lang-toggle" class="lang-toggle" aria-label="Switch language">
-          <span class="lang-pill" data-active="ja">JP</span>
-          <span class="lang-sep">/</span>
-          <span class="lang-pill" data-active="en">EN</span>
-        </button>
-        <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-    </div>
-  </header>
+    <main id="top">
+      <!-- Intro / Profile Header -->
+      <section class="intro">
+        <h1>
+          <span class="lang-ja">服部 隼世</span>
+          <span class="lang-en">Junsei Hattori</span>
+          <span class="name-sub">
+            <span class="lang-ja">Junsei Hattori</span>
+            <span class="lang-en">服部 隼世</span>
+          </span>
+        </h1>
 
-  <main id="top">
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <div class="affiliation-badge">
-            <span class="dot" aria-hidden="true"></span>
-            <span class="lang-ja">中部大学大学院 工学研究科 機械知能研究室 M1</span>
-            <span class="lang-en">M1, Machine Intelligence Lab, Graduate School of Engineering, Chubu University</span>
-          </div>
+        <p class="affiliation">
+          <span class="lang-ja">中部大学大学院 工学研究科 機械知能研究室 修士1年（M1）</span>
+          <span class="lang-en">M1 Student, Machine Intelligence Laboratory, Graduate School of Engineering, Chubu University</span>
+        </p>
 
-          <h1 class="hero-title">
-            <span class="lang-ja">服部 隼世 <span class="title-sub">Junsei Hattori</span></span>
-            <span class="lang-en">Junsei Hattori <span class="title-sub">服部 隼世</span></span>
-          </h1>
+        <p class="summary">
+          <span class="lang-ja">
+            強化学習と画像認識・異常検知を中心に研究しています。現在は、ゼロショット異常検知におけるプロンプトの自動探索に取り組んでいます。
+          </span>
+          <span class="lang-en">
+            I am a first-year Master's student studying machine learning and computer vision. My current research focuses on automated prompt search for zero-shot anomaly detection using reinforcement learning.
+          </span>
+        </p>
 
-          <p class="hero-lead">
+        <div class="intro-links">
+          <a href="mailto:tr26009-2731@sti.chubu.ac.jp">tr26009-2731@sti.chubu.ac.jp</a>
+          <button type="button" class="inline-action copy-email-btn" data-email="tr26009-2731@sti.chubu.ac.jp">
+            <span class="lang-ja">[コピー]</span>
+            <span class="lang-en">[copy]</span>
+          </button>
+          <span class="sep" aria-hidden="true">/</span>
+          <a href="https://github.com/Hattori-junsei" target="_blank" rel="noopener noreferrer">GitHub (@Hattori-junsei)</a>
+        </div>
+      </section>
+
+      <!-- Presentations -->
+      <section id="presentations" class="section">
+        <h2>
+          <span class="lang-ja">学会発表</span>
+          <span class="lang-en">Presentations</span>
+        </h2>
+
+        <div class="entry-list">
+          <article class="entry entry-featured">
+            <div class="entry-date">2026.12</div>
+            <div class="entry-body">
+              <div class="entry-venue">
+                <span class="lang-ja">第24回情報学ワークショップ</span>
+                <span class="lang-en">The 24th Workshop on Informatics</span>
+              </div>
+              <h3 class="entry-title">
+                <span class="lang-ja">強化学習を用いたゼロショット異常検知におけるプロンプト自動探索</span>
+                <span class="lang-en">Automated Prompt Search for Zero-Shot Anomaly Detection Using Reinforcement Learning</span>
+              </h3>
+              <p class="entry-authors">
+                <span class="lang-ja"><u>服部 隼世</u>（中部大学大学院 工学研究科 機械知能研究室）</span>
+                <span class="lang-en"><u>Junsei Hattori</u> (Machine Intelligence Laboratory, Chubu University)</span>
+              </p>
+              <p class="entry-note">
+                <span class="lang-ja">
+                  事前学習済みモデルを用いたゼロショット異常検知において、検知精度に大きく影響するプロンプトを強化学習によって自動探索する手法について発表します。
+                </span>
+                <span class="lang-en">
+                  A reinforcement learning approach to automatically search and optimize prompts for zero-shot anomaly detection with pretrained vision-language models.
+                </span>
+              </p>
+              <p class="keywords">
+                Zero-Shot Anomaly Detection &middot; Reinforcement Learning &middot; Prompt Search
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- About & Hobbies -->
+      <section id="about" class="section">
+        <h2>
+          <span class="lang-ja">自己紹介・趣味</span>
+          <span class="lang-en">About &amp; Hobbies</span>
+        </h2>
+
+        <div class="prose">
+          <p>
             <span class="lang-ja">
-              ゼロショット異常検知・強化学習・Vision-Language Model におけるプロンプト最適化を研究しています。
-              第24回情報学ワークショップ（WiNF）にて発表を行います。
+              中部大学大学院 機械知能研究室で修士1年をしています、服部隼世です。研究では異常検知や強化学習を扱っており、試行錯誤しながら手法を組み立てたり実装したりする過程が好きです。
             </span>
             <span class="lang-en">
-              Graduate student researching Zero-Shot Anomaly Detection, Reinforcement Learning, and Automated Prompt Optimization for Vision-Language Models. Presenting at the 24th Workshop on Informatics (WiNF).
+              I am Junsei Hattori, an M1 student at the Machine Intelligence Laboratory, Chubu University. I work on anomaly detection and reinforcement learning, and enjoy designing and implementing methods through experimentation.
             </span>
           </p>
 
-          <div class="hero-cta">
-            <a href="#presentation" class="btn btn-primary">
-              <span class="lang-ja">学会発表の詳細を見る</span>
-              <span class="lang-en">View Presentation</span>
-            </a>
-            <a href="https://github.com/Hattori-junsei" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              GitHub
-            </a>
-            <button type="button" class="btn btn-ghost copy-email-btn" data-email="tr26009-2731@sti.chubu.ac.jp">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-              <span>tr26009-2731@sti.chubu.ac.jp</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="hero-card" aria-label="Quick profile summary">
-          <div class="profile-avatar">
-            <!-- 写真を使いたい場合は下のdivを <img src="assets/img/profile.jpg" alt="服部 隼世"> に差し替えてください -->
-            <div class="avatar-placeholder" aria-hidden="true">JH</div>
-          </div>
-          <dl class="quick-meta">
+          <dl class="detail-list">
             <div>
-              <dt><span class="lang-ja">所属</span><span class="lang-en">Affiliation</span></dt>
-              <dd><span class="lang-ja">中部大学大学院 工学研究科</span><span class="lang-en">Chubu University</span></dd>
+              <dt>
+                <span class="lang-ja">趣味</span>
+                <span class="lang-en">Hobbies</span>
+              </dt>
+              <dd>
+                <span class="lang-ja">
+                  <strong>ポーカー</strong>と<strong>ボードゲーム</strong>が好きです。限られた情報から相手の意図を読んだり、期待値や戦略を考えながら駆け引きをしたりするゲームに惹かれます。研究以外の時間でも、友人と卓を囲んで遊ぶのが一番の息抜きです。
+                </span>
+                <span class="lang-en">
+                  I enjoy <strong>poker</strong> and <strong>board games</strong>. I am drawn to games involving imperfect information, probability, and strategic decision-making—playing around a table with friends is my favorite way to unwind outside the lab.
+                </span>
+              </dd>
             </div>
             <div>
-              <dt><span class="lang-ja">研究室</span><span class="lang-en">Lab</span></dt>
-              <dd><span class="lang-ja">機械知能研究室 (M1)</span><span class="lang-en">Machine Intelligence Lab (M1)</span></dd>
+              <dt>
+                <span class="lang-ja">関心分野</span>
+                <span class="lang-en">Interests</span>
+              </dt>
+              <dd>
+                <span class="lang-ja">ゼロショット異常検知、強化学習、プロンプト最適化、コンピュータビジョン</span>
+                <span class="lang-en">Zero-Shot Anomaly Detection, Reinforcement Learning, Prompt Optimization, Computer Vision</span>
+              </dd>
             </div>
             <div>
-              <dt><span class="lang-ja">専門分野</span><span class="lang-en">Focus</span></dt>
-              <dd><span class="lang-ja">異常検知 / 強化学習</span><span class="lang-en">Anomaly Detection / RL</span></dd>
+              <dt>
+                <span class="lang-ja">開発</span>
+                <span class="lang-en">Coding</span>
+              </dt>
+              <dd>
+                <span class="lang-ja">
+                  研究の実装（Python / PyTorch）のほか、個人的に気になったアプリやツールもときどき作って <a href="https://github.com/Hattori-junsei" target="_blank" rel="noopener noreferrer">GitHub</a> に置いています。
+                </span>
+                <span class="lang-en">
+                  Alongside research code in Python / PyTorch, I occasionally build small apps and tools on <a href="https://github.com/Hattori-junsei" target="_blank" rel="noopener noreferrer">GitHub</a>.
+                </span>
+              </dd>
             </div>
           </dl>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Featured Conference Presentation -->
-    <section id="presentation" class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">
-            <span class="lang-ja">CONFERENCE PRESENTATION</span>
-            <span class="lang-en">CONFERENCE PRESENTATION</span>
-          </span>
-          <h2 class="section-title">
-            <span class="lang-ja">学会発表情報</span>
-            <span class="lang-en">Conference Presentation</span>
-          </h2>
-        </div>
+      <!-- Education / Background -->
+      <section id="education" class="section">
+        <h2>
+          <span class="lang-ja">経歴</span>
+          <span class="lang-en">Education</span>
+        </h2>
 
-        <article class="featured-card">
-          <div class="featured-meta">
-            <span class="badge badge-accent">
-              <span class="lang-ja">第24回情報学ワークショップ</span>
-              <span class="lang-en">24th Workshop on Informatics</span>
-            </span>
-            <!-- 必要に応じて発表日時やセッション番号を書き換えてください -->
-            <span class="meta-date">2026.12.05</span>
-          </div>
-
-          <h3 class="featured-title">
-            <span class="lang-ja">強化学習を用いたゼロショット異常検知におけるプロンプト自動探索</span>
-            <span class="lang-en">Automated Prompt Search for Zero-Shot Anomaly Detection Using Reinforcement Learning</span>
-          </h3>
-
-          <p class="featured-authors">
-            <span class="lang-ja"><strong>服部 隼世</strong>（中部大学大学院 工学研究科 機械知能研究室）</span>
-            <span class="lang-en"><strong>Junsei Hattori</strong> (Machine Intelligence Laboratory, Graduate School of Engineering, Chubu University)</span>
-          </p>
-
-          <p class="featured-desc">
-            <span class="lang-ja">
-              事前学習済みVision-Language Model等を活用したゼロショット異常検知において、異常検知性能を左右するプロンプト設計を強化学習によって自動探索する手法について発表します。
-              <!-- 発表概要やセッション番号・ポスター番号などを追記したい場合はここを編集してください -->
-            </span>
-            <span class="lang-en">
-              We present a reinforcement learning framework to automatically search and optimize prompts for zero-shot anomaly detection, addressing the sensitivity of Vision-Language Models to prompt design.
-            </span>
-          </p>
-
-          <div class="tag-list">
-            <span class="tag">Zero-Shot Anomaly Detection</span>
-            <span class="tag">Reinforcement Learning</span>
-            <span class="tag">Prompt Optimization</span>
-            <span class="tag">Vision-Language Models</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- About & Hobbies -->
-    <section id="about" class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">ABOUT ME</span>
-          <h2 class="section-title">
-            <span class="lang-ja">自己紹介・趣味</span>
-            <span class="lang-en">About &amp; Interests</span>
-          </h2>
-        </div>
-
-        <div class="two-col">
-          <!-- Self Introduction -->
-          <div class="card">
-            <h3 class="card-title">
-              <span class="lang-ja">プロフィール</span>
-              <span class="lang-en">Profile</span>
-            </h3>
-            <!-- 編集ポイント: 自己紹介文をご自身の言葉に書き換えてください -->
-            <p class="card-text">
-              <span class="lang-ja">
-                中部大学大学院 工学研究科 機械知能研究室 修士1年（M1）の服部 隼世です。
-                機械学習・コンピュータビジョン、特に画像異常検知や強化学習を用いた最適化手法に関心を持ち、日々研究と実装に取り組んでいます。
-              </span>
-              <span class="lang-en">
-                I am Junsei Hattori, a first-year Master's student (M1) in the Machine Intelligence Laboratory at Chubu University. My research focuses on machine learning and computer vision, particularly zero-shot anomaly detection and prompt optimization with reinforcement learning.
-              </span>
-            </p>
-            <p class="card-text">
-              <span class="lang-ja">
-                研究だけでなく、Webアプリや実用的なツール開発にも興味があり、アイデアを素早く形にすることが好きです。学会では様々な分野の研究者の方と議論できるのを楽しみにしています。
-              </span>
-              <span class="lang-en">
-                Outside of academic research, I enjoy building web applications and practical software tools. I look forward to exchanging ideas with fellow researchers at the conference.
-              </span>
-            </p>
-          </div>
-
-          <!-- Hobbies & Personal Interests -->
-          <div class="card">
-            <h3 class="card-title">
-              <span class="lang-ja">趣味・好きなこと</span>
-              <span class="lang-en">Hobbies &amp; Interests</span>
-            </h3>
-            <!-- 編集ポイント: ご自身の趣味や関心事に合わせて書き換えてください -->
-            <ul class="hobby-list">
-              <li>
-                <span class="hobby-label">
-                  <span class="lang-ja">個人開発 / プログラミング</span>
-                  <span class="lang-en">Side Projects &amp; Coding</span>
-                </span>
-                <span class="hobby-detail">
-                  <span class="lang-ja">気になったツールやWebアプリを週末に作ること</span>
-                  <span class="lang-en">Building small web apps and automation tools</span>
-                </span>
-              </li>
-              <li>
-                <span class="hobby-label">
-                  <span class="lang-ja">技術・論文キャッチアップ</span>
-                  <span class="lang-en">Tech &amp; Paper Reading</span>
-                </span>
-                <span class="hobby-detail">
-                  <span class="lang-ja">画像認識・生成AI・強化学習の最新動向を追うこと</span>
-                  <span class="lang-en">Following recent advances in CV, VLMs, and RL</span>
-                </span>
-              </li>
-              <li>
-                <span class="hobby-label">
-                  <span class="lang-ja">音楽・カフェ・散歩</span>
-                  <span class="lang-en">Music, Coffee &amp; Walking</span>
-                </span>
-                <span class="hobby-detail">
-                  <span class="lang-ja">研究の合間のリフレッシュ（※お好みの趣味に書き換えてください）</span>
-                  <span class="lang-en">Refreshing between research sessions (editable)</span>
-                </span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Education & Background Timeline -->
-    <section id="timeline" class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">BACKGROUND</span>
-          <h2 class="section-title">
-            <span class="lang-ja">経歴・これまでの歩み</span>
-            <span class="lang-en">Education &amp; Experience</span>
-          </h2>
-        </div>
-
-        <!-- 編集ポイント: 学部名やインターン・受賞歴などを追記・修正できます -->
-        <div class="timeline">
-          <div class="timeline-item">
-            <div class="timeline-period">2026.04 – Present</div>
-            <div class="timeline-body">
-              <h3 class="timeline-title">
+        <div class="entry-list">
+          <div class="entry">
+            <div class="entry-date">2026.04 –</div>
+            <div class="entry-body">
+              <div class="entry-title-sm">
                 <span class="lang-ja">中部大学大学院 工学研究科 博士前期課程（M1）</span>
-                <span class="lang-en">Master's Program, Graduate School of Engineering, Chubu University</span>
-              </h3>
-              <p class="timeline-sub">
-                <span class="lang-ja">機械知能研究室所属。ゼロショット異常検知と強化学習によるプロンプト最適化の研究に従事。</span>
-                <span class="lang-en">Machine Intelligence Laboratory. Researching zero-shot anomaly detection and RL-based prompt search.</span>
-              </p>
+                <span class="lang-en">M.Eng. Student, Graduate School of Engineering, Chubu University</span>
+              </div>
+              <div class="entry-sub">
+                <span class="lang-ja">機械知能研究室</span>
+                <span class="lang-en">Machine Intelligence Laboratory</span>
+              </div>
             </div>
           </div>
 
-          <div class="timeline-item">
-            <div class="timeline-period">2022.04 – 2026.03</div>
-            <div class="timeline-body">
-              <h3 class="timeline-title">
+          <div class="entry">
+            <div class="entry-date">2022.04 – 2026.03</div>
+            <div class="entry-body">
+              <div class="entry-title-sm">
                 <span class="lang-ja">中部大学 工学部 卒業</span>
                 <span class="lang-en">B.Eng., College of Engineering, Chubu University</span>
-              </h3>
-              <p class="timeline-sub">
-                <span class="lang-ja">機械学習・画像処理の基礎を学び、卒業研究にて異常検知に取り組む。</span>
-                <span class="lang-en">Studied machine learning and computer vision; completed undergraduate thesis on anomaly detection.</span>
-              </p>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Research & Projects -->
-    <section id="research" class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">RESEARCH &amp; PROJECTS</span>
-          <h2 class="section-title">
-            <span class="lang-ja">研究テーマ・開発実績</span>
-            <span class="lang-en">Research &amp; Projects</span>
-          </h2>
-        </div>
+      <!-- Contact / Links -->
+      <section id="links" class="section">
+        <h2>
+          <span class="lang-ja">連絡先</span>
+          <span class="lang-en">Contact</span>
+        </h2>
 
-        <div class="cards-grid">
-          <article class="card project-card">
-            <div class="project-type">Research</div>
-            <h3 class="card-title">
-              <span class="lang-ja">ゼロショット異常検知 × 強化学習</span>
-              <span class="lang-en">Zero-Shot Anomaly Detection &times; RL</span>
-            </h3>
-            <p class="card-text">
-              <span class="lang-ja">
-                学習データに異常サンプルを含まないゼロショット環境において、強化学習を用いて最適なプロンプト表現を自動探索するアプローチを研究しています。
-              </span>
-              <span class="lang-en">
-                Investigating reinforcement learning methods to automatically discover optimal prompts for zero-shot anomaly detection without task-specific training data.
-              </span>
-            </p>
-            <div class="tag-list">
-              <span class="tag">PyTorch</span>
-              <span class="tag">Python</span>
-              <span class="tag">RL</span>
-            </div>
-          </article>
-
-          <article class="card project-card">
-            <div class="project-type">GitHub</div>
-            <h3 class="card-title">
-              <span class="lang-ja">個人開発プロジェクト</span>
-              <span class="lang-en">Personal Software Projects</span>
-            </h3>
-            <p class="card-text">
-              <span class="lang-ja">
-                研究の合間に制作したWebアプリやツールなどのリポジトリをGitHubで公開しています。
-              </span>
-              <span class="lang-en">
-                Various web applications and utility projects developed outside of research are available on GitHub.
-              </span>
-            </p>
-            <a href="https://github.com/Hattori-junsei" target="_blank" rel="noopener noreferrer" class="card-link">
-              github.com/Hattori-junsei &rarr;
-            </a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact" class="section">
-      <div class="container">
-        <div class="contact-box">
+        <dl class="detail-list">
           <div>
-            <span class="section-eyebrow">CONTACT</span>
-            <h2 class="section-title">
-              <span class="lang-ja">お問い合わせ</span>
-              <span class="lang-en">Get in Touch</span>
-            </h2>
-            <p class="contact-desc">
-              <span class="lang-ja">研究内容や発表についてのご質問・ご連絡はメールまたはGitHubよりお気軽にどうぞ。</span>
-              <span class="lang-en">Feel free to reach out via email or GitHub regarding my research or conference presentation.</span>
-            </p>
+            <dt>Email</dt>
+            <dd>
+              <a href="mailto:tr26009-2731@sti.chubu.ac.jp">tr26009-2731@sti.chubu.ac.jp</a>
+              <button type="button" class="inline-action copy-email-btn" data-email="tr26009-2731@sti.chubu.ac.jp">
+                <span class="lang-ja">[コピー]</span>
+                <span class="lang-en">[copy]</span>
+              </button>
+            </dd>
           </div>
-          <div class="contact-actions">
-            <button type="button" class="btn btn-primary copy-email-btn" data-email="tr26009-2731@sti.chubu.ac.jp">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-              <span>tr26009-2731@sti.chubu.ac.jp</span>
-            </button>
-            <a href="https://github.com/Hattori-junsei" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-              GitHub (@Hattori-junsei)
-            </a>
+          <div>
+            <dt>GitHub</dt>
+            <dd>
+              <a href="https://github.com/Hattori-junsei" target="_blank" rel="noopener noreferrer">https://github.com/Hattori-junsei</a>
+            </dd>
           </div>
-        </div>
-      </div>
-    </section>
-  </main>
+          <div>
+            <dt>
+              <span class="lang-ja">所属</span>
+              <span class="lang-en">Affiliation</span>
+            </dt>
+            <dd>
+              <span class="lang-ja">中部大学大学院 工学研究科 機械知能研究室</span>
+              <span class="lang-en">Machine Intelligence Laboratory, Graduate School of Engineering, Chubu University</span>
+            </dd>
+          </div>
+        </dl>
+      </section>
+    </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>&copy; 2026 Junsei Hattori (服部 隼世)</p>
-      <p class="footer-note">
-        <span class="lang-ja">中部大学大学院 工学研究科 機械知能研究室</span>
-        <span class="lang-en">Machine Intelligence Laboratory, Chubu University</span>
-      </p>
-    </div>
-  </footer>
+    <footer class="site-footer">
+      <span>&copy; 2026 Junsei Hattori</span>
+      <span class="footer-updated">Updated Dec 2026</span>
+    </footer>
+  </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 

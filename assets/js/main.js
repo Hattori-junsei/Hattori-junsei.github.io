@@ -1,8 +1,6 @@
 (function () {
   const STORAGE_KEY = 'preferred-lang';
   const langToggle = document.getElementById('lang-toggle');
-  const menuToggle = document.getElementById('menu-toggle');
-  const navLinks = document.getElementById('nav-links');
   const toastEl = document.getElementById('toast');
   let toastTimer = null;
 
@@ -13,11 +11,10 @@
     try {
       localStorage.setItem(STORAGE_KEY, normalized);
     } catch (_) {
-      // Ignore storage errors in restricted environments
+      // Ignore storage errors
     }
   }
 
-  // Initialize language from saved preference
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved === 'en' || saved === 'ja') {
@@ -34,20 +31,6 @@
     });
   }
 
-  if (menuToggle && navLinks) {
-    menuToggle.addEventListener('click', function () {
-      const isOpen = navLinks.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-    });
-
-    navLinks.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        navLinks.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-  }
-
   function showToast(message) {
     if (!toastEl) return;
     toastEl.textContent = message;
@@ -55,7 +38,7 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () {
       toastEl.classList.remove('show');
-    }, 2400);
+    }, 2200);
   }
 
   document.querySelectorAll('.copy-email-btn').forEach(function (btn) {
@@ -63,7 +46,7 @@
       const email = btn.getAttribute('data-email');
       if (!email) return;
       const lang = document.body.getAttribute('data-lang');
-      const successMsg = lang === 'en' ? 'Copied email address!' : 'メールアドレスをコピーしました';
+      const successMsg = lang === 'en' ? 'Copied email address' : 'メールアドレスをコピーしました';
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(email).then(
