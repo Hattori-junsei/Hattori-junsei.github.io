@@ -157,10 +157,29 @@ a:hover {
 .intro-links {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 10px;
+  align-items: center;
+  gap: 8px 12px;
   font-family: var(--font-mono);
   font-size: 0.84rem;
+}
+
+.link-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.inline-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  opacity: 0.85;
 }
 
 .sep {
