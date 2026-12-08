@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
 </head>
 <body data-lang="ja">
   <div class="page">
@@ -22,6 +22,10 @@
         <a href="#presentations">
           <span class="lang-ja">発表</span>
           <span class="lang-en">Talks</span>
+        </a>
+        <a href="#projects">
+          <span class="lang-ja">制作物</span>
+          <span class="lang-en">Projects</span>
         </a>
         <a href="#about">
           <span class="lang-ja">自己紹介</span>
@@ -120,6 +124,38 @@
               </p>
               <p class="keywords">
                 Zero-Shot Anomaly Detection &middot; Reinforcement Learning &middot; Prompt Search
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects" class="section">
+        <h2>
+          <span class="lang-ja">制作物</span>
+          <span class="lang-en">Projects</span>
+        </h2>
+
+        <div class="entry-list">
+          <article class="entry">
+            <div class="entry-date">2026</div>
+            <div class="entry-body">
+              <div class="entry-title-sm">
+                <span class="lang-ja">AQUA QUANT — ボートレース着順確率予測・定量検証システム</span>
+                <span class="lang-en">AQUA QUANT — Probabilistic Race Outcome Prediction &amp; Backtesting</span>
+              </div>
+              <p class="entry-note">
+                <span class="lang-ja">
+                  公開レースデータを用いた着順確率予測と、期待値ベースの意思決定戦略を検証する個人プロジェクト。12ヶ月・13,369レース分の時系列データに対してウォークフォワードバックテストを実施し、予測確信度によるフィルタリングと統計的リスク管理の効果を定量評価・Web可視化している。
+                </span>
+                <span class="lang-en">
+                  A personal machine learning and quantitative analysis project for probabilistic race outcome prediction and expected-value decision-making. Evaluated across 13,369 races over 12 months via walk-forward backtesting, combining confidence-based filtering, statistical risk control, and interactive web visualization.
+                </span>
+              </p>
+              <p class="keywords">
+                Tabular ML &middot; Walk-Forward Backtesting &middot; Chart.js &middot;
+                <a href="https://github.com/Hattori-junsei/boat" target="_blank" rel="noopener noreferrer">GitHub</a>
               </p>
             </div>
           </article>

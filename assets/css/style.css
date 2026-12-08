@@ -265,6 +265,10 @@ a:hover {
   color: var(--text);
 }
 
+.entry-title-sm + .entry-note {
+  margin-top: 6px;
+}
+
 .entry-sub {
   font-size: 0.9rem;
   color: var(--text-secondary);
