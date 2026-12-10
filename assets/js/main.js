@@ -1,22 +1,30 @@
 (function () {
-  const STORAGE_KEY = 'preferred-lang';
+  const LANG_KEY = 'preferred-lang';
+  const CHIPS_KEY = 'jh-poker-chips';
   const langToggle = document.getElementById('lang-toggle');
   const toastEl = document.getElementById('toast');
   let toastTimer = null;
+
+  function getLang() {
+    return document.body.getAttribute('data-lang') === 'en' ? 'en' : 'ja';
+  }
 
   function setLanguage(lang) {
     const normalized = lang === 'en' ? 'en' : 'ja';
     document.body.setAttribute('data-lang', normalized);
     document.documentElement.setAttribute('lang', normalized);
     try {
-      localStorage.setItem(STORAGE_KEY, normalized);
+      localStorage.setItem(LANG_KEY, normalized);
     } catch (_) {
       // Ignore storage errors
+    }
+    if (pokerState.overlay && !pokerState.overlay.hidden) {
+      renderPoker();
     }
   }
 
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
+    const saved = localStorage.getItem(LANG_KEY);
     if (saved === 'en' || saved === 'ja') {
       setLanguage(saved);
     }
@@ -26,8 +34,7 @@
 
   if (langToggle) {
     langToggle.addEventListener('click', function () {
-      const current = document.body.getAttribute('data-lang');
-      setLanguage(current === 'ja' ? 'en' : 'ja');
+      setLanguage(getLang() === 'ja' ? 'en' : 'ja');
     });
   }
 
@@ -45,8 +52,7 @@
     btn.addEventListener('click', function () {
       const email = btn.getAttribute('data-email');
       if (!email) return;
-      const lang = document.body.getAttribute('data-lang');
-      const successMsg = lang === 'en' ? 'Copied email address' : 'メールアドレスをコピーしました';
+      const successMsg = getLang() === 'en' ? 'Copied email address' : 'メールアドレスをコピーしました';
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(email).then(
@@ -58,4 +64,344 @@
       }
     });
   });
+
+  // =========================================================
+  // Easter Egg: Hidden 5-Card Draw Video Poker (Jacks or Better)
+  // Triggers:
+  //   1. Type "poker" anywhere on the page
+  //   2. Konami Code (↑↑↓↓←→←→BA)
+  //   3. Click "© 2026 Junsei Hattori" or "ポーカー"/"poker" 5 times
+  // =========================================================
+  const SUITS = ['♠', '♥', '♦', '♣'];
+  const RANKS = [
+    { v: 2, l: '2' }, { v: 3, l: '3' }, { v: 4, l: '4' }, { v: 5, l: '5' },
+    { v: 6, l: '6' }, { v: 7, l: '7' }, { v: 8, l: '8' }, { v: 9, l: '9' },
+    { v: 10, l: '10' }, { v: 11, l: 'J' }, { v: 12, l: 'Q' }, { v: 13, l: 'K' },
+    { v: 14, l: 'A' }
+  ];
+
+  const HAND_NAMES = {
+    royal:    { mult: 250, ja: 'ロイヤルフラッシュ', en: 'Royal Flush' },
+    sflush:   { mult: 50,  ja: 'ストレートフラッシュ', en: 'Straight Flush' },
+    four:     { mult: 25,  ja: 'フォーカード', en: 'Four of a Kind' },
+    full:     { mult: 9,   ja: 'フルハウス', en: 'Full House' },
+    flush:    { mult: 6,   ja: 'フラッシュ', en: 'Flush' },
+    straight: { mult: 4,   ja: 'ストレート', en: 'Straight' },
+    three:    { mult: 3,   ja: 'スリーカード', en: 'Three of a Kind' },
+    twopair:  { mult: 2,   ja: 'ツーペア', en: 'Two Pair' },
+    jacks:    { mult: 1,   ja: 'ジャックス・オア・ベター', en: 'Jacks or Better' },
+    none:     { mult: 0,   ja: '役なし', en: 'No Pair' }
+  };
+
+  function loadChips() {
+    try {
+      const n = parseInt(localStorage.getItem(CHIPS_KEY), 10);
+      return Number.isFinite(n) && n >= 0 ? n : 1000;
+    } catch (_) {
+      return 1000;
+    }
+  }
+
+  function saveChips(n) {
+    try {
+      localStorage.setItem(CHIPS_KEY, String(n));
+    } catch (_) {
+      // ignore
+    }
+  }
+
+  const pokerState = {
+    overlay: null,
+    chips: loadChips(),
+    bet: 50,
+    phase: 'idle', // 'idle' | 'dealt' | 'done'
+    deck: [],
+    hand: [],
+    held: [false, false, false, false, false],
+    resultKey: null,
+    lastWin: 0
+  };
+
+  function createShuffledDeck() {
+    const deck = [];
+    for (let s = 0; s < SUITS.length; s++) {
+      for (let r = 0; r < RANKS.length; r++) {
+        deck.push({ suit: SUITS[s], rank: RANKS[r].v, label: RANKS[r].l });
+      }
+    }
+    for (let i = deck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = deck[i];
+      deck[i] = deck[j];
+      deck[j] = tmp;
+    }
+    return deck;
+  }
+
+  function evaluateHand(cards) {
+    const ranks = cards.map(function (c) { return c.rank; }).sort(function (a, b) { return a - b; });
+    const isFlush = cards.every(function (c) { return c.suit === cards[0].suit; });
+
+    const counts = {};
+    ranks.forEach(function (r) { counts[r] = (counts[r] || 0) + 1; });
+    const uniqueRanks = Object.keys(counts).map(Number).sort(function (a, b) { return a - b; });
+    const freq = Object.values(counts).sort(function (a, b) { return b - a; });
+
+    const isWheel = uniqueRanks.length === 5 &&
+      uniqueRanks[0] === 2 && uniqueRanks[1] === 3 && uniqueRanks[2] === 4 &&
+      uniqueRanks[3] === 5 && uniqueRanks[4] === 14;
+    const isStraight = uniqueRanks.length === 5 && ((uniqueRanks[4] - uniqueRanks[0] === 4) || isWheel);
+    const isRoyal = isFlush && uniqueRanks.length === 5 && uniqueRanks[0] === 10 && uniqueRanks[4] === 14;
+
+    if (isRoyal) return 'royal';
+    if (isFlush && isStraight) return 'sflush';
+    if (freq[0] === 4) return 'four';
+    if (freq[0] === 3 && freq[1] === 2) return 'full';
+    if (isFlush) return 'flush';
+    if (isStraight) return 'straight';
+    if (freq[0] === 3) return 'three';
+    if (freq[0] === 2 && freq[1] === 2) return 'twopair';
+    if (freq[0] === 2) {
+      const pairRank = Number(Object.keys(counts).find(function (k) { return counts[k] === 2; }));
+      if (pairRank >= 11) return 'jacks';
+    }
+    return 'none';
+  }
+
+  function buildPokerModal() {
+    if (pokerState.overlay) return;
+    const overlay = document.createElement('div');
+    overlay.className = 'poker-overlay';
+    overlay.hidden = true;
+    overlay.innerHTML =
+      '<div class="poker-modal" role="dialog" aria-modal="true" aria-label="Secret Poker Table">' +
+        '<div class="poker-head">' +
+          '<h3 class="poker-title">♠ Secret Table — 5-Card Draw</h3>' +
+          '<button type="button" class="poker-close" aria-label="Close">&times;</button>' +
+        '</div>' +
+        '<div class="poker-body">' +
+          '<div class="poker-stats">' +
+            '<span class="poker-chips"></span>' +
+            '<div class="poker-bets">' +
+              '<button type="button" class="poker-bet-btn" data-bet="10">10</button>' +
+              '<button type="button" class="poker-bet-btn" data-bet="50">50</button>' +
+              '<button type="button" class="poker-bet-btn" data-bet="100">100</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="poker-payouts">' +
+            '<span>RF ×250</span><span>SF ×50</span><span>4K ×25</span><span>FH ×9</span>' +
+            '<span>FL ×6</span><span>ST ×4</span><span>3K ×3</span><span>2P ×2</span><span>J+ ×1</span>' +
+          '</div>' +
+          '<div class="poker-cards"></div>' +
+          '<div class="poker-status"></div>' +
+          '<div class="poker-controls">' +
+            '<button type="button" class="poker-btn poker-main-btn">DEAL</button>' +
+            '<button type="button" class="poker-btn poker-btn-ghost poker-reset-btn" hidden>REBUY (+1000)</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    document.body.appendChild(overlay);
+    pokerState.overlay = overlay;
+
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay) closePoker();
+    });
+    overlay.querySelector('.poker-close').addEventListener('click', closePoker);
+
+    overlay.querySelectorAll('.poker-bet-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (pokerState.phase === 'dealt') return;
+        pokerState.bet = Number(btn.getAttribute('data-bet'));
+        renderPoker();
+      });
+    });
+
+    overlay.querySelector('.poker-main-btn').addEventListener('click', function () {
+      if (pokerState.phase === 'dealt') {
+        drawCards();
+      } else {
+        dealCards();
+      }
+    });
+
+    overlay.querySelector('.poker-reset-btn').addEventListener('click', function () {
+      pokerState.chips = 1000;
+      saveChips(pokerState.chips);
+      pokerState.phase = 'idle';
+      pokerState.hand = [];
+      pokerState.resultKey = null;
+      renderPoker();
+    });
+  }
+
+  function dealCards() {
+    if (pokerState.chips < pokerState.bet) {
+      if (pokerState.chips >= 10) {
+        pokerState.bet = 10;
+      } else {
+        renderPoker();
+        return;
+      }
+    }
+    pokerState.chips -= pokerState.bet;
+    saveChips(pokerState.chips);
+    pokerState.deck = createShuffledDeck();
+    pokerState.hand = pokerState.deck.splice(0, 5);
+    pokerState.held = [false, false, false, false, false];
+    pokerState.phase = 'dealt';
+    pokerState.resultKey = null;
+    pokerState.lastWin = 0;
+    renderPoker();
+  }
+
+  function drawCards() {
+    for (let i = 0; i < 5; i++) {
+      if (!pokerState.held[i]) {
+        pokerState.hand[i] = pokerState.deck.shift();
+      }
+    }
+    const key = evaluateHand(pokerState.hand);
+    const mult = HAND_NAMES[key].mult;
+    const win = pokerState.bet * mult;
+    pokerState.resultKey = key;
+    pokerState.lastWin = win;
+    pokerState.chips += win;
+    saveChips(pokerState.chips);
+    pokerState.phase = 'done';
+    renderPoker();
+  }
+
+  function renderPoker() {
+    if (!pokerState.overlay) return;
+    const lang = getLang();
+    const chipsEl = pokerState.overlay.querySelector('.poker-chips');
+    const cardsEl = pokerState.overlay.querySelector('.poker-cards');
+    const statusEl = pokerState.overlay.querySelector('.poker-status');
+    const mainBtn = pokerState.overlay.querySelector('.poker-main-btn');
+    const resetBtn = pokerState.overlay.querySelector('.poker-reset-btn');
+
+    chipsEl.textContent = (lang === 'en' ? 'CHIPS: ' : 'チップ: ') + pokerState.chips + '  (BET ' + pokerState.bet + ')';
+
+    pokerState.overlay.querySelectorAll('.poker-bet-btn').forEach(function (btn) {
+      const val = Number(btn.getAttribute('data-bet'));
+      btn.classList.toggle('active', val === pokerState.bet);
+      btn.disabled = pokerState.phase === 'dealt';
+    });
+
+    cardsEl.innerHTML = '';
+    for (let i = 0; i < 5; i++) {
+      const cardEl = document.createElement('button');
+      cardEl.type = 'button';
+      if (pokerState.hand.length === 0) {
+        cardEl.className = 'pcard back';
+        cardEl.disabled = true;
+      } else {
+        const c = pokerState.hand[i];
+        const isRed = c.suit === '♥' || c.suit === '♦';
+        cardEl.className = 'pcard' + (isRed ? ' red' : '') + (pokerState.held[i] ? ' held' : '');
+        cardEl.innerHTML =
+          (pokerState.held[i] ? '<span class="pcard-hold">HOLD</span>' : '') +
+          '<span class="pcard-rank">' + c.label + '</span>' +
+          '<span class="pcard-suit">' + c.suit + '</span>';
+        cardEl.disabled = pokerState.phase !== 'dealt';
+        (function (idx) {
+          cardEl.addEventListener('click', function () {
+            if (pokerState.phase !== 'dealt') return;
+            pokerState.held[idx] = !pokerState.held[idx];
+            renderPoker();
+          });
+        })(i);
+      }
+      cardsEl.appendChild(cardEl);
+    }
+
+    statusEl.className = 'poker-status';
+    if (pokerState.phase === 'idle') {
+      statusEl.textContent = lang === 'en'
+        ? 'Press DEAL to start a 5-card draw hand.'
+        : 'DEAL を押して5カードドローを開始してください。';
+    } else if (pokerState.phase === 'dealt') {
+      statusEl.textContent = lang === 'en'
+        ? 'Click cards to HOLD, then press DRAW.'
+        : '残したいカードをクリックして HOLD し、DRAW を押してください。';
+    } else if (pokerState.phase === 'done' && pokerState.resultKey) {
+      const info = HAND_NAMES[pokerState.resultKey];
+      const name = lang === 'en' ? info.en : info.ja;
+      if (pokerState.lastWin > 0) {
+        statusEl.classList.add('win');
+        statusEl.textContent = name + ' !  +' + pokerState.lastWin + (lang === 'en' ? ' chips' : ' チップ');
+      } else {
+        statusEl.textContent = name;
+      }
+    }
+
+    mainBtn.textContent = pokerState.phase === 'dealt' ? 'DRAW' : 'DEAL';
+    const isBroke = pokerState.phase !== 'dealt' && pokerState.chips < 10;
+    mainBtn.hidden = isBroke;
+    resetBtn.hidden = !isBroke;
+  }
+
+  function openPoker() {
+    buildPokerModal();
+    pokerState.overlay.hidden = false;
+    renderPoker();
+  }
+
+  function closePoker() {
+    if (pokerState.overlay) {
+      pokerState.overlay.hidden = true;
+    }
+  }
+
+  // Trigger 1 & 2: Keyboard ("poker" or Konami Code) + Esc to close
+  const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+  let konamiIdx = 0;
+  let typedBuf = '';
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && pokerState.overlay && !pokerState.overlay.hidden) {
+      closePoker();
+      return;
+    }
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (k === KONAMI[konamiIdx]) {
+      konamiIdx++;
+      if (konamiIdx === KONAMI.length) {
+        konamiIdx = 0;
+        openPoker();
+      }
+    } else {
+      konamiIdx = k === KONAMI[0] ? 1 : 0;
+    }
+
+    if (e.key.length === 1) {
+      typedBuf = (typedBuf + e.key.toLowerCase()).slice(-5);
+      if (typedBuf === 'poker') {
+        typedBuf = '';
+        openPoker();
+      }
+    }
+  });
+
+  // Trigger 3: Click ".secret-trigger" 5 times within 3 seconds
+  document.querySelectorAll('.secret-trigger').forEach(function (el) {
+    let clicks = 0;
+    let resetTimer = null;
+    el.addEventListener('click', function () {
+      clicks++;
+      clearTimeout(resetTimer);
+      if (clicks >= 5) {
+        clicks = 0;
+        openPoker();
+      } else {
+        resetTimer = setTimeout(function () { clicks = 0; }, 3000);
+      }
+    });
+  });
+
+  // Expose evaluator only for optional console inspection
+  window.__openSecretPoker = openPoker;
 })();

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>制作物 — 服部 隼世 / Junsei Hattori</title>
+  <meta name="description" content="服部 隼世 (Junsei Hattori) の制作物・個人開発プロジェクト">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=5">
+</head>
+<body data-lang="ja">
+  <div class="page">
+    <header class="site-header">
+      <a href="index.html" class="site-title">
+        <span class="lang-ja">服部 隼世</span>
+        <span class="lang-en">Junsei Hattori</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">
+          <span class="lang-ja">トップ</span>
+          <span class="lang-en">Home</span>
+        </a>
+        <a href="research.html">
+          <span class="lang-ja">研究・発表</span>
+          <span class="lang-en">Research</span>
+        </a>
+        <a href="projects.html" class="nav-active" aria-current="page">
+          <span class="lang-ja">制作物</span>
+          <span class="lang-en">Projects</span>
+        </a>
+        <a href="about.html">
+          <span class="lang-ja">自己紹介・経歴</span>
+          <span class="lang-en">About</span>
+        </a>
+        <button type="button" id="lang-toggle" class="lang-btn" aria-label="Switch language">
+          <span class="lang-ja">EN</span>
+          <span class="lang-en">日本語</span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-intro">
+        <h1>
+          <span class="lang-ja">制作物</span>
+          <span class="lang-en">Projects</span>
+        </h1>
+        <p class="summary">
+          <span class="lang-ja">
+            研究の合間に制作した機械学習モデル・Webアプリケーション・シミュレーションゲームなどのまとめです。
+          </span>
+          <span class="lang-en">
+            Selected personal and collaborative projects spanning machine learning, web applications, and simulation games.
+          </span>
+        </p>
+      </section>
+
+      <section class="section">
+        <div class="entry-list">
+          <article class="entry">
+            <div class="entry-date">2026</div>
+            <div class="entry-body">
+              <div class="entry-title-sm">
+                <span class="lang-ja">AQUA QUANT — ボートレース着順確率予測・定量検証システム</span>
+                <span class="lang-en">AQUA QUANT — Probabilistic Race Outcome Prediction &amp; Backtesting</span>
+              </div>
+              <p class="entry-note">
+                <span class="lang-ja">
+                  公開レースデータを用いた着順確率予測と、期待値ベースの意思決定戦略を検証する個人プロジェクト。12ヶ月・13,369レース分の時系列データに対してウォークフォワードバックテストを実施し、予測確信度によるフィルタリングと統計的リスク管理の効果を定量評価・Web可視化している。
+                </span>
+                <span class="lang-en">
+                  A personal machine learning and quantitative analysis project for probabilistic race outcome prediction and expected-value decision-making. Evaluated across 13,369 races over 12 months via walk-forward backtesting, combining confidence-based filtering, statistical risk control, and interactive web visualization.
+                </span>
+              </p>
+              <p class="keywords">
+                Tabular ML &middot; Walk-Forward Backtesting &middot; Chart.js &middot;
+                <a href="https://github.com/Hattori-junsei/boat" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="entry">
+            <div class="entry-date">2026</div>
+            <div class="entry-body">
+              <div class="entry-title-sm">
+                <span class="lang-ja">team_manager — eSports クラブ運営＆ドラフトシミュレーションゲーム</span>
+                <span class="lang-en">team_manager — eSports Club Management &amp; Draft Simulation Game</span>
+              </div>
+              <p class="entry-note">
+                <span class="lang-ja">
+                  全世界12リージョン・3層リーグ構造（Tier 1–3）を舞台に、弱小クラブから世界王者を目指すブラウザ向けクラブ運営＆ドラフトシミュレーション（共同制作）。移籍・財務管理・選手育成・特殊能力・各種国際大会フォーマットといった複雑な年間進行と状態管理を TypeScript / Next.js で実装している。
+                </span>
+                <span class="lang-en">
+                  A collaborative browser-based eSports club management and draft simulation game set across 12 global regions and a 3-tier league pyramid. Built with TypeScript and Next.js, implementing complex turn-based season progression, club finances, player development, traits, and multi-stage tournament formats.
+                </span>
+              </p>
+              <p class="keywords">
+                TypeScript &middot; Next.js &middot; Simulation &middot;
+                <a href="https://hat-jun.github.io/team_manager/" target="_blank" rel="noopener noreferrer">Demo</a> &middot;
+                <a href="https://github.com/Hat-JUN/team_manager" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>
+          <span class="lang-ja">その他のリポジトリ</span>
+          <span class="lang-en">More on GitHub</span>
+        </h2>
+        <p class="prose-compact">
+          <span class="lang-ja">
+            その他の個人開発や実験的なコードは <a href="https://github.com/Hattori-junsei" target="_blank" rel="noopener noreferrer">GitHub (@Hattori-junsei)</a> に公開しています。
+          </span>
+          <span class="lang-en">
+            Additional personal projects and experiments are available on <a href="https://github.com/Hattori-junsei" target="_blank" rel="noopener noreferrer">GitHub (@Hattori-junsei)</a>.
+          </span>
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span class="secret-trigger">&copy; 2026 Junsei Hattori</span>
+      <span class="footer-updated">Updated Dec 2026</span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/main.js?v=5"></script>
+</body>
+</html>
