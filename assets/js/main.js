@@ -404,4 +404,5 @@
 
   // Expose evaluator only for optional console inspection
   window.__openSecretPoker = openPoker;
+  console.log('%c♠ Looking for something? Try typing "poker" on the page.', 'color:#1f4e43;font-family:monospace;');
 })();

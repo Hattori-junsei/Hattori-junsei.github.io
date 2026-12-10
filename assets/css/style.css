@@ -409,6 +409,29 @@ a:hover {
   user-select: none;
 }
 
+.secret-hint {
+  display: inline-block;
+  margin-left: 6px;
+  opacity: 0.35;
+  cursor: pointer;
+  transition: opacity 0.18s ease, color 0.18s ease;
+}
+
+.secret-hint:hover {
+  opacity: 0.9;
+  color: var(--accent);
+}
+
+.secret-word {
+  cursor: pointer;
+  border-bottom: 1px dotted transparent;
+  transition: border-color 0.18s ease;
+}
+
+.secret-word:hover {
+  border-bottom-color: var(--text-muted);
+}
+
 /* Toast */
 .toast {
   position: fixed;
