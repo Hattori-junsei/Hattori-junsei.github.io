@@ -386,18 +386,33 @@
     }
   });
 
-  // Trigger 3: Click ".secret-trigger" 5 times within 3 seconds
+  // Trigger 3: Click ".secret-trigger" 5 times within 4 seconds (with playful countdown toast)
   document.querySelectorAll('.secret-trigger').forEach(function (el) {
     let clicks = 0;
     let resetTimer = null;
     el.addEventListener('click', function () {
       clicks++;
       clearTimeout(resetTimer);
-      if (clicks >= 5) {
+      const remaining = 5 - clicks;
+      if (remaining <= 0) {
         clicks = 0;
         openPoker();
       } else {
-        resetTimer = setTimeout(function () { clicks = 0; }, 3000);
+        const lang = getLang();
+        if (clicks === 1) {
+          showToast(
+            lang === 'en'
+              ? '♠ Something is hidden here... (4 more taps, or type "poker")'
+              : '♠ 何か隠れているようです…（あと4回タップ、または "poker" と入力）'
+          );
+        } else {
+          showToast(
+            lang === 'en'
+              ? '♠ ' + remaining + ' more...'
+              : '♠ あと' + remaining + '回…'
+          );
+        }
+        resetTimer = setTimeout(function () { clicks = 0; }, 4000);
       }
     });
   });

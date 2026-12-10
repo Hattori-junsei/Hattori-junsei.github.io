@@ -411,15 +411,18 @@ a:hover {
 
 .secret-hint {
   display: inline-block;
-  margin-left: 6px;
-  opacity: 0.35;
+  margin-left: 8px;
+  font-size: 0.95rem;
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0.72;
   cursor: pointer;
-  transition: opacity 0.18s ease, color 0.18s ease;
+  transition: opacity 0.18s ease, transform 0.18s ease;
 }
 
 .secret-hint:hover {
-  opacity: 0.9;
-  color: var(--accent);
+  opacity: 1;
+  transform: scale(1.18);
 }
 
 .secret-word {
