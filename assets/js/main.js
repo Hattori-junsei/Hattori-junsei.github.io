@@ -1,8 +1,8 @@
 (function () {
   const LANG_KEY = 'preferred-lang';
   const CHIPS_KEY = 'jh-poker-chips';
-  const CLUE_KEY = 'jh-poker-clue';
-  const GATE_KEY = 'jh-backstage-unlocked';
+  const CLUE_KEY = 'jh-poker-clue-v2';
+  const GATE_KEY = 'jh-backstage-unlocked-v2';
   const langToggle = document.getElementById('lang-toggle');
   const toastEl = document.getElementById('toast');
   let toastTimer = null;
@@ -290,7 +290,7 @@
     pokerState.resultKey = key;
     pokerState.lastWin = win;
     pokerState.chips += win;
-    if (win > 0) {
+    if (HAND_NAMES[key].mult >= 2 || pokerState.chips >= 1200) {
       pokerState.clueUnlocked = true;
       markWonClue();
     }
@@ -374,14 +374,16 @@
     if (footEl && clueEl && linkEl) {
       if (pokerState.clueUnlocked) {
         footEl.hidden = false;
-        clueEl.textContent = lang === 'en'
-          ? 'CIPHER: 19-3-15-15-13-25 (A=1)'
-          : '鍵の暗号: 19-3-15-15-13-25 (A=1)';
+        clueEl.textContent = '[1/3] emp2dnRm (shift -7)';
         linkEl.textContent = lang === 'en'
           ? '♠ Enter Locked Backstage →'
           : '♠ 施錠された裏ページへ →';
       } else {
-        footEl.hidden = true;
+        footEl.hidden = false;
+        clueEl.textContent = lang === 'en'
+          ? 'LOCKED: Win Two Pair+ or reach 1,200 chips for [1/3].'
+          : '未解禁: ツーペア以上で勝利、または1,200チップ到達で [1/3] が出現';
+        linkEl.textContent = '';
       }
     }
   }
@@ -510,12 +512,12 @@
       gateForm.addEventListener('submit', function (e) {
         e.preventDefault();
         const val = gateInput.value.trim().toLowerCase();
-        if (hashPass(val) === 3040872225) {
+        if (hashPass(val) === 632267946) {
           unlockBackstage();
         } else if (gateMsg) {
           gateMsg.textContent = getLang() === 'en'
-            ? 'Wrong passcode. Win a hand at the poker table to reveal the cipher.'
-            : '鍵が違うようだ…ポーカーで1勝すると暗号の手がかりが現れます。';
+            ? 'Wrong passcode. Gather [1/3] (Poker), [2/3] (Research source), and [3/3] (Stylesheet).'
+            : '鍵が違うようだ… [1/3] ポーカー / [2/3] 研究ページのソース / [3/3] CSS の3つを探そう。';
           gateInput.select();
         }
       });
@@ -524,5 +526,5 @@
 
   // Expose evaluator only for optional console inspection
   window.__openSecretPoker = openPoker;
-  console.log('%c♠ Looking for something? Try typing "poker" on the page.', 'color:#1f4e43;font-family:monospace;');
+  console.log('%c♠ [0/3] The table is waiting. Look deeper.', 'color:#1f4e43;font-family:monospace;');
 })();
