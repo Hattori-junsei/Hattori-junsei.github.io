@@ -1,6 +1,8 @@
 (function () {
   const LANG_KEY = 'preferred-lang';
   const CHIPS_KEY = 'jh-poker-chips';
+  const CLUE_KEY = 'jh-poker-clue';
+  const GATE_KEY = 'jh-backstage-unlocked';
   const langToggle = document.getElementById('lang-toggle');
   const toastEl = document.getElementById('toast');
   let toastTimer = null;
@@ -110,6 +112,22 @@
     }
   }
 
+  function hasWonClue() {
+    try {
+      return localStorage.getItem(CLUE_KEY) === '1';
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function markWonClue() {
+    try {
+      localStorage.setItem(CLUE_KEY, '1');
+    } catch (_) {
+      // ignore
+    }
+  }
+
   const pokerState = {
     overlay: null,
     chips: loadChips(),
@@ -119,7 +137,8 @@
     hand: [],
     held: [false, false, false, false, false],
     resultKey: null,
-    lastWin: 0
+    lastWin: 0,
+    clueUnlocked: hasWonClue()
   };
 
   function createShuffledDeck() {
@@ -198,7 +217,10 @@
             '<button type="button" class="poker-btn poker-main-btn">DEAL</button>' +
             '<button type="button" class="poker-btn poker-btn-ghost poker-reset-btn" hidden>REBUY (+1000)</button>' +
           '</div>' +
-          '<div class="poker-foot-link"><a href="secret.html">♠ Backstage / 裏ページ &rarr;</a></div>' +
+          '<div class="poker-foot-link" hidden>' +
+            '<p class="poker-clue"></p>' +
+            '<a href="secret.html"></a>' +
+          '</div>' +
         '</div>' +
       '</div>';
 
@@ -268,6 +290,10 @@
     pokerState.resultKey = key;
     pokerState.lastWin = win;
     pokerState.chips += win;
+    if (win > 0) {
+      pokerState.clueUnlocked = true;
+      markWonClue();
+    }
     saveChips(pokerState.chips);
     pokerState.phase = 'done';
     renderPoker();
@@ -341,6 +367,23 @@
     const isBroke = pokerState.phase !== 'dealt' && pokerState.chips < 10;
     mainBtn.hidden = isBroke;
     resetBtn.hidden = !isBroke;
+
+    const footEl = pokerState.overlay.querySelector('.poker-foot-link');
+    const clueEl = pokerState.overlay.querySelector('.poker-clue');
+    const linkEl = footEl ? footEl.querySelector('a') : null;
+    if (footEl && clueEl && linkEl) {
+      if (pokerState.clueUnlocked) {
+        footEl.hidden = false;
+        clueEl.textContent = lang === 'en'
+          ? 'CIPHER: 19-3-15-15-13-25 (A=1)'
+          : '鍵の暗号: 19-3-15-15-13-25 (A=1)';
+        linkEl.textContent = lang === 'en'
+          ? '♠ Enter Locked Backstage →'
+          : '♠ 施錠された裏ページへ →';
+      } else {
+        footEl.hidden = true;
+      }
+    }
   }
 
   function openPoker() {
@@ -385,7 +428,11 @@
         openPoker();
       } else if (typedBuf.endsWith('secret') || typedBuf.endsWith('ura')) {
         typedBuf = '';
-        window.location.href = 'secret.html';
+        showToast(
+          getLang() === 'en'
+            ? '♠ Not so fast. Win a hand at the poker table first.'
+            : '♠ ただでは開かないようだ…まずはポーカーで1勝してみよう。'
+        );
       }
     }
   });
@@ -424,6 +471,56 @@
   document.querySelectorAll('.secret-open-poker').forEach(function (btn) {
     btn.addEventListener('click', openPoker);
   });
+
+  // Backstage Lock Gate (secret.html)
+  const gateSection = document.getElementById('secret-gate');
+  const contentSection = document.getElementById('secret-content');
+  const gateForm = document.getElementById('secret-gate-form');
+  const gateInput = document.getElementById('secret-pass-input');
+  const gateMsg = document.getElementById('secret-gate-msg');
+
+  function hashPass(str) {
+    let h = 5381;
+    for (let i = 0; i < str.length; i++) {
+      h = ((h * 31) + str.charCodeAt(i)) >>> 0;
+    }
+    return h;
+  }
+
+  function unlockBackstage() {
+    if (gateSection) gateSection.hidden = true;
+    if (contentSection) contentSection.hidden = false;
+    try {
+      localStorage.setItem(GATE_KEY, '1');
+    } catch (_) {
+      // ignore
+    }
+  }
+
+  if (gateSection && contentSection) {
+    let alreadyUnlocked = false;
+    try {
+      alreadyUnlocked = localStorage.getItem(GATE_KEY) === '1';
+    } catch (_) {
+      alreadyUnlocked = false;
+    }
+    if (alreadyUnlocked) {
+      unlockBackstage();
+    } else if (gateForm && gateInput) {
+      gateForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const val = gateInput.value.trim().toLowerCase();
+        if (hashPass(val) === 3040872225) {
+          unlockBackstage();
+        } else if (gateMsg) {
+          gateMsg.textContent = getLang() === 'en'
+            ? 'Wrong passcode. Win a hand at the poker table to reveal the cipher.'
+            : '鍵が違うようだ…ポーカーで1勝すると暗号の手がかりが現れます。';
+          gateInput.select();
+        }
+      });
+    }
+  }
 
   // Expose evaluator only for optional console inspection
   window.__openSecretPoker = openPoker;
