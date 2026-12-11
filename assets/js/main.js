@@ -217,10 +217,6 @@
             '<button type="button" class="poker-btn poker-main-btn">DEAL</button>' +
             '<button type="button" class="poker-btn poker-btn-ghost poker-reset-btn" hidden>REBUY (+1000)</button>' +
           '</div>' +
-          '<div class="poker-foot-link" hidden>' +
-            '<p class="poker-clue"></p>' +
-            '<a href="secret.html"></a>' +
-          '</div>' +
         '</div>' +
       '</div>';
 
@@ -367,21 +363,6 @@
     const isBroke = pokerState.phase !== 'dealt' && pokerState.chips < 10;
     mainBtn.hidden = isBroke;
     resetBtn.hidden = !isBroke;
-
-    const footEl = pokerState.overlay.querySelector('.poker-foot-link');
-    const clueEl = pokerState.overlay.querySelector('.poker-clue');
-    const linkEl = footEl ? footEl.querySelector('a') : null;
-    if (footEl && clueEl && linkEl) {
-      if (pokerState.clueUnlocked) {
-        footEl.hidden = false;
-        clueEl.textContent = '[1/3] emp2dnRm (shift -7)';
-        linkEl.textContent = lang === 'en'
-          ? '♠ Enter Locked Backstage →'
-          : '♠ 施錠された裏ページへ →';
-      } else {
-        footEl.hidden = true;
-      }
-    }
   }
 
   function openPoker() {
@@ -420,17 +401,13 @@
     }
 
     if (e.key.length === 1) {
-      typedBuf = (typedBuf + e.key.toLowerCase()).slice(-8);
+      typedBuf = (typedBuf + e.key.toLowerCase()).slice(-9);
       if (typedBuf.endsWith('poker')) {
         typedBuf = '';
         openPoker();
-      } else if (typedBuf.endsWith('secret') || typedBuf.endsWith('ura')) {
+      } else if (typedBuf.endsWith('secret') || typedBuf.endsWith('backstage')) {
         typedBuf = '';
-        showToast(
-          getLang() === 'en'
-            ? '♠ Not so fast. Win a hand at the poker table first.'
-            : '♠ ただでは開かないようだ…まずはポーカーで1勝してみよう。'
-        );
+        window.location.href = 'secret.html';
       }
     }
   });
@@ -462,6 +439,23 @@
           );
         }
         resetTimer = setTimeout(function () { clicks = 0; }, 4000);
+      }
+    });
+  });
+
+  // Backstage trigger: tap "Updated Dec 2026" 5 times (separate from Poker)
+  document.querySelectorAll('.footer-updated').forEach(function (el) {
+    let taps = 0;
+    let tapTimer = null;
+    el.addEventListener('click', function (e) {
+      if (e.target && e.target.classList.contains('secret-hint')) return;
+      taps++;
+      clearTimeout(tapTimer);
+      if (taps >= 5) {
+        taps = 0;
+        window.location.href = 'secret.html';
+      } else {
+        tapTimer = setTimeout(function () { taps = 0; }, 3000);
       }
     });
   });
@@ -512,8 +506,8 @@
           unlockBackstage();
         } else if (gateMsg) {
           gateMsg.textContent = getLang() === 'en'
-            ? 'Wrong passcode. Gather [1/3] (Poker), [2/3] (Research source), and [3/3] (Stylesheet).'
-            : '鍵が違うようだ… [1/3] ポーカー / [2/3] 研究ページのソース / [3/3] CSS の3つを探そう。';
+            ? 'Wrong passcode. Inspect the source of About, Research, and Stylesheet.'
+            : '鍵が違うようだ… 自己紹介ページ・研究ページ・CSS のソースを探してみよう。';
           gateInput.select();
         }
       });
