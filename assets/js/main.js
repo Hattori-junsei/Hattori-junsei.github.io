@@ -198,6 +198,7 @@
             '<button type="button" class="poker-btn poker-main-btn">DEAL</button>' +
             '<button type="button" class="poker-btn poker-btn-ghost poker-reset-btn" hidden>REBUY (+1000)</button>' +
           '</div>' +
+          '<div class="poker-foot-link"><a href="secret.html">♠ Backstage / 裏ページ &rarr;</a></div>' +
         '</div>' +
       '</div>';
 
@@ -378,10 +379,13 @@
     }
 
     if (e.key.length === 1) {
-      typedBuf = (typedBuf + e.key.toLowerCase()).slice(-5);
-      if (typedBuf === 'poker') {
+      typedBuf = (typedBuf + e.key.toLowerCase()).slice(-8);
+      if (typedBuf.endsWith('poker')) {
         typedBuf = '';
         openPoker();
+      } else if (typedBuf.endsWith('secret') || typedBuf.endsWith('ura')) {
+        typedBuf = '';
+        window.location.href = 'secret.html';
       }
     }
   });
@@ -415,6 +419,10 @@
         resetTimer = setTimeout(function () { clicks = 0; }, 4000);
       }
     });
+  });
+
+  document.querySelectorAll('.secret-open-poker').forEach(function (btn) {
+    btn.addEventListener('click', openPoker);
   });
 
   // Expose evaluator only for optional console inspection

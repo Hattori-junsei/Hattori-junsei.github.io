@@ -435,6 +435,39 @@ a:hover {
   border-bottom-color: var(--text-muted);
 }
 
+.secret-badge {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+}
+
+.secret-open-poker {
+  color: var(--accent);
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-decoration-color: rgba(31, 78, 67, 0.35);
+  text-underline-offset: 3px;
+}
+
+.poker-foot-link {
+  margin-top: 12px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.poker-foot-link a {
+  color: rgba(244, 241, 234, 0.7);
+  text-decoration-color: rgba(244, 241, 234, 0.3);
+}
+
+.poker-foot-link a:hover {
+  color: #f0d48d;
+  text-decoration-color: #f0d48d;
+}
+
 /* Toast */
 .toast {
   position: fixed;
