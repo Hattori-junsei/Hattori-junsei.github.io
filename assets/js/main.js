@@ -379,11 +379,7 @@
           ? '♠ Enter Locked Backstage →'
           : '♠ 施錠された裏ページへ →';
       } else {
-        footEl.hidden = false;
-        clueEl.textContent = lang === 'en'
-          ? 'LOCKED: Win Two Pair+ or reach 1,200 chips for [1/3].'
-          : '未解禁: ツーペア以上で勝利、または1,200チップ到達で [1/3] が出現';
-        linkEl.textContent = '';
+        footEl.hidden = true;
       }
     }
   }
