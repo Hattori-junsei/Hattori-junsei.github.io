@@ -695,6 +695,21 @@ a:hover {
     padding: 20px 18px 48px;
   }
 
+  .site-nav {
+    gap: 10px 12px;
+    font-size: 0.83rem;
+  }
+
+  .intro-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .intro-links .sep {
+    display: none;
+  }
+
   .name-sub {
     display: block;
     margin-left: 0;
