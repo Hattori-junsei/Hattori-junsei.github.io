@@ -70,6 +70,28 @@
             <div class="entry-date">2026</div>
             <div class="entry-body">
               <div class="entry-title-sm">
+                <span class="lang-ja">letitdie-wiki-rag-bot — 英語ゲームWiki向け Decision 型ハイブリッド検索 &amp; Discord Bot</span>
+                <span class="lang-en">letitdie-wiki-rag-bot — Decision-Driven Hybrid Wiki Search &amp; Discord Bot</span>
+              </div>
+              <p class="entry-note">
+                <span class="lang-ja">
+                  英語のゲームWiki（1,028ページ）を日本語クエリから VRAM 0GB・数ミリ秒で検索できる検索エンジン＆Discord Bot。LLM一辺倒で発生したマトリクス表の誤読（ハルシネーション）や推論遅延を解消するため、決定論的テーブル抽出（約1ms）＋日英エイリアス辞書＆SQLite FTS5 BM25検索（約2ms）＋オンデマンドのローカルLLM要約（Ollama）を組み合わせたハイブリッド構成を設計・実装している。
+                </span>
+                <span class="lang-en">
+                  A millisecond-latency Japanese search engine and Discord Bot for a 1,028-page English game wiki, running with 0 GB VRAM by default. To eliminate table-reading hallucinations and GPU overhead from pure LLM pipelines, it routes queries across deterministic HTML table extraction (~1 ms), a bilingual alias dictionary with SQLite FTS5 BM25 search (~2 ms), and optional on-demand local LLM summarization via Ollama.
+                </span>
+              </p>
+              <p class="keywords">
+                Python &middot; SQLite FTS5 &middot; Hybrid RAG &middot; Ollama &middot; Discord Bot &middot;
+                <a href="https://github.com/Hattori-junsei/letitdie-wiki-rag-bot" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="entry">
+            <div class="entry-date">2026</div>
+            <div class="entry-body">
+              <div class="entry-title-sm">
                 <span class="lang-ja">AQUA QUANT — ボートレース着順確率予測・定量検証システム</span>
                 <span class="lang-en">AQUA QUANT — Probabilistic Race Outcome Prediction &amp; Backtesting</span>
               </div>
