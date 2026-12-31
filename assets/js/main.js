@@ -23,6 +23,9 @@
     if (pokerState.overlay && !pokerState.overlay.hidden) {
       renderPoker();
     }
+    if (typeof updateReplayDesc === 'function') {
+      updateReplayDesc();
+    }
   }
 
   try {
@@ -463,6 +466,40 @@
   document.querySelectorAll('.secret-open-poker').forEach(function (btn) {
     btn.addEventListener('click', openPoker);
   });
+
+  // Interactive Replay Preview (experiments.html)
+  const replayTabs = document.querySelectorAll('#replay-tabs .replay-tab');
+  const replayFrame = document.getElementById('replay-frame');
+  const replayDesc = document.getElementById('replay-desc');
+  const replayOpenLink = document.getElementById('replay-open-link');
+
+  function updateReplayDesc() {
+    if (!replayDesc || !replayTabs.length) return;
+    const activeTab = document.querySelector('#replay-tabs .replay-tab.active') || replayTabs[0];
+    if (!activeTab) return;
+    const key = getLang() === 'en' ? 'data-desc-en' : 'data-desc-ja';
+    replayDesc.textContent = activeTab.getAttribute(key) || '';
+  }
+
+  if (replayTabs.length && replayFrame) {
+    replayTabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        replayTabs.forEach(function (t) {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+        const src = tab.getAttribute('data-src');
+        if (src) {
+          replayFrame.src = src;
+          if (replayOpenLink) replayOpenLink.href = src;
+        }
+        updateReplayDesc();
+      });
+    });
+    updateReplayDesc();
+  }
 
   // Backstage Lock Gate (secret.html)
   const gateSection = document.getElementById('secret-gate');

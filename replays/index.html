@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Board Game RL Replay Gallery</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#060b16;color:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,'Noto Sans JP',sans-serif;padding:16px}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{margin-bottom:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px}
+.hero h1{font-size:22px;background:linear-gradient(90deg,#38bdf8,#a78bfa,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:12px}
+@media(max-width:960px){.tabs{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.tabs{grid-template-columns:repeat(2,1fr)}}
+.tab{background:#111827;border:1px solid #1f2937;border-radius:10px;padding:10px;cursor:pointer;transition:all .15s}
+.tab:hover{border-color:#38bdf8}
+.tab.act{border-color:#38bdf8;background:#1e293b;box-shadow:0 0 16px rgba(56,189,248,.2)}
+.tab .t{font-size:13px;font-weight:800;margin-bottom:3px}
+.tab .tag{display:inline-block;font-size:10px;background:#0f172a;color:#38bdf8;padding:2px 6px;border-radius:4px}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;background:#111827;border:1px solid #1f2937;border-radius:10px;padding:10px 14px;margin-bottom:10px}
+.btn{background:#0284c7;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:700}
+.btn:hover{background:#0369a1}
+iframe{width:100%;height:780px;border:1px solid #1f2937;border-radius:12px;background:#0b1120}
+</style></head><body>
+<div class="wrap">
+  <div class="hero">
+    <div><h1>Board Game RL — Interactive AI Replay Gallery</h1><p style="font-size:12px;color:#94a3b8;margin-top:3px">C++17 OpenMPシミュレータ＋強化学習（MaskPPO / Gumbel AlphaZero / Online Meta-RL）の対局ビューア集</p></div>
+  </div>
+  <div id="tabs" class="tabs"></div>
+  <div class="bar">
+    <div id="desc" style="font-size:13px;color:#cbd5e1"></div>
+    <div style="display:flex;gap:8px">
+      <a id="openLink" target="_blank" class="btn" style="text-decoration:none">別タブで開く ↗</a>
+      <button id="copyBtn" class="btn" style="background:#334155">iframeコードをコピー</button>
+    </div>
+  </div>
+  <iframe id="viewer" loading="lazy"></iframe>
+</div>
+<script>
+const GAMES = [{"id": "vulture", "title": "🦅 ハゲタカの餌食 (5P)", "file": "vulture_5p.html", "tag": "GTO vs オンライン適応AI", "desc": "混合卓でGTO(17.8%)を2.1倍上回るMeta-AI(37.5%)の同時オープン＆バッティング回避リプレイ。"}, {"id": "skullking", "title": "🏴‍☠️ スカルキング (4P)", "file": "skullking_4p.html", "tag": "不完全情報・ビッド適応", "desc": "公式66枚デッキ。序盤から相手のビッド癖を読み、ビッド量を動的に変えるMeta-AIの対局。"}, {"id": "burgundy", "title": "🏰 ブルゴーニュの城 (4P)", "file": "burgundy_4p.html", "tag": "37ヘクス領地・ダイス運ゼロ", "desc": "全164枚タイル＋知識26種完全実装。37ヘクス領地が埋まっていくSVGボードリプレイ。"}, {"id": "splendor", "title": "💎 宝石の煌き (4P)", "file": "splendor_4p.html", "tag": "1,500万step MaskPPO", "desc": "公式90カード＋貴族10枚。序盤の金トークン予約3回＋貴族＆Lv3フィニッシュの定石。"}, {"id": "azul4", "title": "🟦 アズール (4P / AZ)", "file": "azul_4p_az300.html", "tag": "Batched Gumbel AlphaZero", "desc": "中央列重視＋手番順メタを学習したAlphaZeroのタイルドラフト＆壁配置リプレイ。"}, {"id": "edora", "title": "🌿 エドラの祭司 (4P)", "file": "replay_high_score.html", "tag": "C++17 + AlphaZero", "desc": "24祠グラフ・ポーション連鎖・石板15種を完全再現したハイスコア対局リプレイ。"}];
+let cur = 0;
+function select(i) {
+  cur = i;
+  const g = GAMES[i];
+  document.querySelectorAll('.tab').forEach((el, k) => el.classList.toggle('act', k === i));
+  document.getElementById('desc').textContent = g.desc;
+  document.getElementById('viewer').src = g.file;
+  document.getElementById('openLink').href = g.file;
+}
+document.getElementById('tabs').innerHTML = GAMES.map((g, i) =>
+  `<div class="tab" onclick="select(${i})"><div class="t">${g.title}</div><span class="tag">${g.tag}</span></div>`
+).join('');
+document.getElementById('copyBtn').onclick = () => {
+  const g = GAMES[cur];
+  const code = `<iframe src="${g.file}" width="100%" height="780" style="border:none;border-radius:12px;"></iframe>`;
+  navigator.clipboard?.writeText(code);
+  document.getElementById('copyBtn').textContent = 'コピーしました ✓';
+  setTimeout(() => document.getElementById('copyBtn').textContent = 'iframeコードをコピー', 1500);
+};
+select(0);
+</script></body></html>

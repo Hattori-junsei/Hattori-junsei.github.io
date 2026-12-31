@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=15">
+  <link rel="stylesheet" href="assets/css/style.css?v=16">
 </head>
 <body data-lang="ja">
   <div class="page">
@@ -68,6 +68,10 @@
         </p>
 
         <nav class="toc-links" aria-label="Experiment index">
+          <a href="#replays">
+            <span class="lang-ja">インタラクティブ・リプレイ</span>
+            <span class="lang-en">Interactive Replays</span>
+          </a>
           <a href="#edora">
             <span class="lang-ja">01. エドラの祭司</span>
             <span class="lang-en">01. The Druids of Edora</span>
@@ -85,6 +89,82 @@
             <span class="lang-en">04. Hol&apos;s der Geier</span>
           </a>
         </nav>
+      </section>
+
+      <!-- =========================================================
+           Interactive AI Replay Preview
+      ========================================================= -->
+      <section id="replays" class="section">
+        <div class="section-head">
+          <h2>
+            <span class="lang-ja">AI 対局リプレイ・プレビュー</span>
+            <span class="lang-en">Interactive AI Replay Preview</span>
+          </h2>
+          <a href="replays/index.html" target="_blank" rel="noopener noreferrer" class="section-more">
+            <span class="lang-ja">全画面ギャラリーを開く &#8599;</span>
+            <span class="lang-en">Full Gallery &#8599;</span>
+          </a>
+        </div>
+
+        <p class="prose-compact replay-lead">
+          <span class="lang-ja">
+            学習済みAI同士の対局をブラウザ上でそのまま再生・ステップ確認できます（アズール・スカルキングを含む全6作品）。
+          </span>
+          <span class="lang-en">
+            Step through self-play matches of our trained RL agents directly in the browser (6 games including Azul &amp; Skull King).
+          </span>
+        </p>
+
+        <div class="replay-tabs" id="replay-tabs" role="tablist" aria-label="Replay games">
+          <button type="button" class="replay-tab active" role="tab" aria-selected="true"
+            data-src="replays/replay_high_score.html"
+            data-desc-ja="エドラの祭司 (4P) — C++17 + AlphaZero による24祠グラフ・ポーション連鎖のハイスコア対局。"
+            data-desc-en="The Druids of Edora (4P) — High-score AlphaZero match across 24 shrines &amp; potion chains.">
+            <span class="lang-ja">エドラの祭司</span><span class="lang-en">Edora</span>
+          </button>
+          <button type="button" class="replay-tab" role="tab" aria-selected="false"
+            data-src="replays/burgundy_4p.html"
+            data-desc-ja="ブルゴーニュの城 (4P) — 全164枚タイル＋知識26種完全実装。37ヘクス領地が埋まるSVGボードリプレイ。"
+            data-desc-en="Castles of Burgundy (4P) — All 164 tiles &amp; 26 knowledge tiles on a 37-hex SVG board.">
+            <span class="lang-ja">ブルゴーニュの城</span><span class="lang-en">Burgundy</span>
+          </button>
+          <button type="button" class="replay-tab" role="tab" aria-selected="false"
+            data-src="replays/splendor_4p.html"
+            data-desc-ja="宝石の煌き (4P) — 1,500万step MaskPPO による序盤予約3回＋貴族＆Lv3フィニッシュ対局。"
+            data-desc-en="Splendor (4P) — 15M-step MaskPPO match showcasing early 3-reserve + Noble &amp; Lv3 finish.">
+            <span class="lang-ja">宝石の煌き</span><span class="lang-en">Splendor</span>
+          </button>
+          <button type="button" class="replay-tab" role="tab" aria-selected="false"
+            data-src="replays/vulture_5p.html"
+            data-desc-ja="ハゲタカの餌食 (5P) — 混合卓でGTOを上回るオンライン適応 Meta-AI の同時オープンリプレイ。"
+            data-desc-en="Hol&apos;s der Geier (5P) — Online Adaptive Meta-AI outperforming GTO in mixed tables.">
+            <span class="lang-ja">ハゲタカの餌食</span><span class="lang-en">Hol&apos;s der Geier</span>
+          </button>
+          <button type="button" class="replay-tab" role="tab" aria-selected="false"
+            data-src="replays/azul_4p_az300.html"
+            data-desc-ja="アズール (4P) — Batched Gumbel AlphaZero によるタイルドラフト＆壁面配置リプレイ。"
+            data-desc-en="Azul (4P) — Batched Gumbel AlphaZero tile-drafting &amp; wall-tiling replay.">
+            <span class="lang-ja">アズール</span><span class="lang-en">Azul</span>
+          </button>
+          <button type="button" class="replay-tab" role="tab" aria-selected="false"
+            data-src="replays/skullking_4p.html"
+            data-desc-ja="スカルキング (4P) — 公式66枚デッキ。相手のビッド癖を読んで動的にビッドを変える Meta-AI 対局。"
+            data-desc-en="Skull King (4P) — Official 66-card deck with online bid-adaptive Meta-AI.">
+            <span class="lang-ja">スカルキング</span><span class="lang-en">Skull King</span>
+          </button>
+        </div>
+
+        <div class="replay-toolbar">
+          <span id="replay-desc" class="replay-desc"></span>
+          <a id="replay-open-link" href="replays/replay_high_score.html" target="_blank" rel="noopener noreferrer" class="replay-open-btn">
+            <span class="lang-ja">別タブで開く &#8599;</span>
+            <span class="lang-en">Open in new tab &#8599;</span>
+          </a>
+        </div>
+
+        <div class="replay-frame-wrap">
+          <iframe id="replay-frame" src="replays/replay_high_score.html" title="Board Game RL Replay Preview" loading="lazy"></iframe>
+        </div>
       </section>
 
       <!-- =========================================================
@@ -479,6 +559,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/main.js?v=15"></script>
+  <script src="assets/js/main.js?v=16"></script>
 </body>
 </html>

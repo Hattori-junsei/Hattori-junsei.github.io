@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ハゲタカの餌食 (5P) オンライン適応AIリプレイ</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b1120;color:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,'Noto Sans JP',sans-serif;padding:12px}
+.wrap{max-width:1060px;margin:0 auto}
+.hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.hdr h1{font-size:18px;color:#38bdf8}
+.ctrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#1e293b;padding:8px 12px;border-radius:10px;margin-bottom:10px}
+button{background:#334155;color:#f8fafc;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-weight:600;font-size:13px}
+button:hover{background:#475569} button.pri{background:#0284c7}
+input[type=range]{flex:1;min-width:140px;accent-color:#38bdf8}
+.potbox{background:#1e293b;border:2px solid #f59e0b;border-radius:12px;padding:12px;text-align:center;margin-bottom:10px}
+.potnum{font-size:34px;font-weight:900}
+.pos{color:#4ade80} .neg{color:#f87171}
+.arena{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:10px}
+@media(max-width:760px){.arena{grid-template-columns:repeat(2,1fr)}}
+.seat{background:#1e293b;border:2px solid #334155;border-radius:10px;padding:10px;text-align:center}
+.seat.win{border-color:#4ade80;box-shadow:0 0 14px rgba(74,222,128,.3)}
+.seat.col{border-color:#ef4444;opacity:.75}
+.seat.me{background:#172554}
+.card-big{font-size:30px;font-weight:900;margin:8px 0;padding:8px 0;border-radius:8px;background:#0f172a}
+.badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700}
+.b-win{background:#166534;color:#bbf7d0} .b-col{background:#7f1d1d;color:#fecaca} .b-ok{background:#334155;color:#cbd5e1}
+.hand{font-size:10px;color:#94a3b8;margin-top:6px;line-height:1.4}
+.ai-panel{background:#1e293b;border:1px solid #38bdf8;border-radius:10px;padding:10px}
+.bar-bg{background:#0f172a;height:7px;border-radius:4px;overflow:hidden;margin-top:2px}
+.bar-fg{background:#38bdf8;height:100%}
+</style></head><body>
+<div class="wrap">
+  <div class="hdr"><h1>🦅 ハゲタカの餌食 (5P) Meta-AI vs 混合人間卓 リプレイ</h1><div id="meta" style="font-size:13px;color:#94a3b8"></div></div>
+  <div class="ctrl">
+    <button id="playBtn" class="pri">▶ 再生</button>
+    <button id="prevBtn">◀ 前ラウンド</button>
+    <button id="nextBtn">次ラウンド ▶</button>
+    <button id="spdBtn">速度: 1x</button>
+    <input id="seek" type="range" min="0" value="0">
+    <span id="stepTxt" style="font-size:12px;color:#cbd5e1;min-width:70px;text-align:right"></span>
+  </div>
+  <div id="pot" class="potbox"></div>
+  <div id="arena" class="arena"></div>
+  <div id="ai" class="ai-panel"></div>
+</div>
+<script>
+const DATA = {"names": ["Meta-AI (適応)", "強欲マン", "温存マン", "マイナス回避", "逆張りマン"], "frames": [{"r": 1, "cur": 2, "pot": 2, "carry": false, "hands": [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]], "played": [8, 6, 4, 5, 5], "collided": [false, false, false, true, true], "winner": 0, "scores": [2, 0, 0, 0, 0], "top3": [["カード 7", 35.7], ["カード 8", 31.4], ["カード 6", 14.1]], "val": 0.643}, {"r": 2, "cur": 9, "pot": 9, "carry": false, "hands": [[1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15], [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15], [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]], "played": [15, 14, 9, 9, 2], "collided": [false, false, true, true, false], "winner": 0, "scores": [11, 0, 0, 0, 0], "top3": [["カード 15", 97.3], ["カード 14", 2.7]], "val": 0.714}, {"r": 3, "cur": -5, "pot": -5, "carry": false, "hands": [[1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14], [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 15], [1, 2, 3, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15], [1, 2, 3, 4, 6, 7, 8, 10, 11, 12, 13, 14, 15], [1, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]], "played": [10, 9, 6, 15, 8], "collided": [false, false, false, false, false], "winner": 2, "scores": [11, 0, -5, 0, 0], "top3": [["カード 10", 99.2]], "val": 0.722}, {"r": 4, "cur": 5, "pot": 5, "carry": false, "hands": [[1, 2, 3, 4, 5, 6, 7, 9, 11, 12, 13, 14], [1, 2, 3, 4, 5, 7, 8, 10, 11, 12, 13, 15], [1, 2, 3, 5, 7, 8, 10, 11, 12, 13, 14, 15], [1, 2, 3, 4, 6, 7, 8, 10, 11, 12, 13, 14], [1, 3, 4, 6, 7, 9, 10, 11, 12, 13, 14, 15]], "played": [1, 11, 5, 6, 15], "collided": [false, false, false, false, false], "winner": 4, "scores": [11, 0, -5, 0, 5], "top3": [["カード 3", 83.5], ["カード 2", 6.3], ["カード 5", 4.7]], "val": 0.786}, {"r": 5, "cur": -3, "pot": -3, "carry": false, "hands": [[2, 3, 4, 5, 6, 7, 9, 11, 12, 13, 14], [1, 2, 3, 4, 5, 7, 8, 10, 12, 13, 15], [1, 2, 3, 7, 8, 10, 11, 12, 13, 14, 15], [1, 2, 3, 4, 7, 8, 10, 11, 12, 13, 14], [1, 3, 4, 6, 7, 9, 10, 11, 12, 13, 14]], "played": [9, 7, 7, 14, 6], "collided": [false, true, true, false, false], "winner": 4, "scores": [11, 0, -5, 0, 2], "top3": [["カード 9", 86.2], ["カード 7", 13.5]], "val": 0.731}, {"r": 6, "cur": -4, "pot": -4, "carry": false, "hands": [[2, 3, 4, 5, 6, 7, 11, 12, 13, 14], [1, 2, 3, 4, 5, 8, 10, 12, 13, 15], [1, 2, 3, 8, 10, 11, 12, 13, 14, 15], [1, 2, 3, 4, 7, 8, 10, 11, 12, 13], [1, 3, 4, 7, 9, 10, 11, 12, 13, 14]], "played": [7, 8, 8, 13, 7], "collided": [true, true, true, false, true], "winner": 3, "scores": [11, 0, -5, -4, 2], "top3": [["カード 7", 96.4], ["カード 11", 2.8]], "val": 0.824}, {"r": 7, "cur": 6, "pot": 6, "carry": false, "hands": [[2, 3, 4, 5, 6, 11, 12, 13, 14], [1, 2, 3, 4, 5, 10, 12, 13, 15], [1, 2, 3, 10, 11, 12, 13, 14, 15], [1, 2, 3, 4, 7, 8, 10, 11, 12], [1, 3, 4, 9, 10, 11, 12, 13, 14]], "played": [3, 12, 3, 8, 14], "collided": [true, false, true, false, false], "winner": 4, "scores": [11, 0, -5, -4, 8], "top3": [["カード 3", 33.4], ["カード 2", 27.7], ["カード 13", 13.5]], "val": 0.853}, {"r": 8, "cur": 3, "pot": 3, "carry": false, "hands": [[2, 4, 5, 6, 11, 12, 13, 14], [1, 2, 3, 4, 5, 10, 13, 15], [1, 2, 10, 11, 12, 13, 14, 15], [1, 2, 3, 4, 7, 10, 11, 12], [1, 3, 4, 9, 10, 11, 12, 13]], "played": [11, 5, 10, 3, 4], "collided": [false, false, false, false, false], "winner": 0, "scores": [14, 0, -5, -4, 8], "top3": [["カード 11", 61.8], ["カード 12", 18.2], ["カード 2", 5.8]], "val": 0.855}, {"r": 9, "cur": 10, "pot": 10, "carry": false, "hands": [[2, 4, 5, 6, 12, 13, 14], [1, 2, 3, 4, 10, 13, 15], [1, 2, 11, 12, 13, 14, 15], [1, 2, 4, 7, 10, 11, 12], [1, 3, 9, 10, 11, 12, 13]], "played": [13, 15, 15, 10, 3], "collided": [false, true, true, false, false], "winner": 0, "scores": [24, 0, -5, -4, 8], "top3": [["カード 14", 54.2], ["カード 13", 22.9], ["カード 5", 9.8]], "val": 0.89}, {"r": 10, "cur": -1, "pot": -1, "carry": false, "hands": [[2, 4, 5, 6, 12, 14], [1, 2, 3, 4, 10, 13], [1, 2, 11, 12, 13, 14], [1, 2, 4, 7, 11, 12], [1, 9, 10, 11, 12, 13]], "played": [12, 4, 2, 11, 1], "collided": [false, false, false, false, false], "winner": 4, "scores": [24, 0, -5, -4, 7], "top3": [["カード 4", 49.8], ["カード 5", 20.9], ["カード 12", 12.7]], "val": 0.949}, {"r": 11, "cur": -2, "pot": -2, "carry": false, "hands": [[2, 4, 5, 6, 14], [1, 2, 3, 10, 13], [1, 11, 12, 13, 14], [1, 2, 4, 7, 12], [9, 10, 11, 12, 13]], "played": [5, 3, 13, 12, 9], "collided": [false, false, false, false, false], "winner": 1, "scores": [24, -2, -5, -4, 7], "top3": [["カード 4", 42.9], ["カード 5", 30.0], ["カード 6", 22.6]], "val": 0.953}, {"r": 12, "cur": 1, "pot": 1, "carry": false, "hands": [[2, 4, 6, 14], [1, 2, 10, 13], [1, 11, 12, 14], [1, 2, 4, 7], [10, 11, 12, 13]], "played": [2, 2, 11, 2, 11], "collided": [true, true, true, true, true], "winner": -1, "scores": [24, -2, -5, -4, 7], "top3": [["カード 4", 66.0], ["カード 2", 21.8], ["カード 6", 10.5]], "val": 0.965}, {"r": 13, "cur": 8, "pot": 9, "carry": true, "hands": [[4, 6, 14], [1, 10, 13], [1, 12, 14], [1, 4, 7], [10, 12, 13]], "played": [4, 13, 14, 7, 12], "collided": [false, false, false, false, false], "winner": 2, "scores": [24, -2, 4, -4, 7], "top3": [["カード 4", 75.8], ["カード 6", 20.5], ["カード 14", 3.7]], "val": 0.981}, {"r": 14, "cur": 7, "pot": 7, "carry": false, "hands": [[6, 14], [1, 10], [1, 12], [1, 4], [10, 13]], "played": [6, 10, 12, 4, 13], "collided": [false, false, false, false, false], "winner": 4, "scores": [24, -2, 4, -4, 14], "top3": [["カード 6", 55.8], ["カード 14", 44.2]], "val": 0.99}, {"r": 15, "cur": 4, "pot": 4, "carry": false, "hands": [[14], [1], [1], [1], [10]], "played": [14, 1, 1, 1, 10], "collided": [false, true, true, true, false], "winner": 0, "scores": [28, -2, 4, -4, 14], "top3": [["カード 14", 100.0]], "val": 1.007}]};
+const NAMES = DATA.names, F = DATA.frames;
+let idx = 0, timer = null, spds = [2000, 1100, 600], spdi = 1;
+const seek = document.getElementById('seek'); seek.max = F.length - 1;
+
+function render() {
+  const f = F[idx];
+  seek.value = idx;
+  document.getElementById('stepTxt').textContent = `R${f.r} / 15`;
+  document.getElementById('meta').textContent = `Round ${f.r}/15 | Meta-AI スコア: ${f.scores[0]}点`;
+  const cls = f.pot >= 0 ? 'pos' : 'neg';
+  document.getElementById('pot').innerHTML =
+    `<div style="font-size:12px;color:#94a3b8">場の得点カード ${f.carry?'(キャリーオーバー中!)':''}</div>` +
+    `<div class="potnum ${cls}">${f.pot>=0?'+':''}${f.pot} 点</div>` +
+    `<div style="font-size:12px;color:#cbd5e1">${f.winner>=0 ? '🏆 獲得: '+NAMES[f.winner] : '💥 全員バッティング！次ラウンドへ持ち越し'}</div>`;
+
+  document.getElementById('arena').innerHTML = NAMES.map((nm, p) => {
+    const isW = f.winner === p, isC = f.collided[p];
+    const badge = isW ? '<span class="badge b-win">🏆 獲得!</span>' : (isC ? '<span class="badge b-col">💥 バッティング無効</span>' : '<span class="badge b-ok">セーフ</span>');
+    return `<div class="seat ${p===0?'me':''} ${isW?'win':(isC?'col':'')}">` +
+      `<div style="font-size:12px;font-weight:700">${nm}</div>` +
+      `<div style="font-size:14px;color:#fbbf24;font-weight:800;margin-top:2px">${f.scores[p]} pt</div>` +
+      `<div class="card-big" style="${isC?'text-decoration:line-through;color:#f87171':''}">${f.played[p]}</div>` +
+      `${badge}<div class="hand">残札: ${f.hands[p].filter(x=>x!==f.played[p]).join(',')||'-'}</div></div>`;
+  }).join('');
+
+  document.getElementById('ai').innerHTML =
+    `<div style="font-size:12px;color:#38bdf8;font-weight:700;margin-bottom:6px">🧠 Meta-AI の思考（公開履歴から卓を推定 / 価値評価: ${f.val>=0?'+':''}${f.val}）</div>` +
+    f.top3.map(([lbl, pr]) => `<div style="margin-bottom:4px;font-size:12px"><div style="display:flex;justify-content:space-between"><span>${lbl}</span><b>${pr}%</b></div><div class="bar-bg"><div class="bar-fg" style="width:${pr}%"></div></div></div>`).join('');
+}
+function togglePlay() {
+  if (timer) { clearInterval(timer); timer = null; document.getElementById('playBtn').textContent = '▶ 再生'; }
+  else {
+    document.getElementById('playBtn').textContent = '⏸ 一時停止';
+    timer = setInterval(() => { if (idx < F.length - 1) { idx++; render(); } else togglePlay(); }, spds[spdi]);
+  }
+}
+document.getElementById('playBtn').onclick = togglePlay;
+document.getElementById('prevBtn').onclick = () => { if (idx > 0) { idx--; render(); } };
+document.getElementById('nextBtn').onclick = () => { if (idx < F.length - 1) { idx++; render(); } };
+document.getElementById('spdBtn').onclick = () => { spdi = (spdi + 1) % spds.length; document.getElementById('spdBtn').textContent = '速度: ' + ['0.5x','1x','2x'][spdi]; if (timer) { togglePlay(); togglePlay(); } };
+seek.oninput = () => { idx = +seek.value; render(); };
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
+  else if (e.code === 'ArrowRight' && idx < F.length - 1) { idx++; render(); }
+  else if (e.code === 'ArrowLeft' && idx > 0) { idx--; render(); }
+});
+render();
+</script></body></html>
