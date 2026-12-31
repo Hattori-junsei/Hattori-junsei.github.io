@@ -501,6 +501,47 @@
     updateReplayDesc();
   }
 
+  // Experiment Report Sub-tabs (experiments.html)
+  const reportTabs = document.querySelectorAll('#report-tabs .replay-tab');
+  const reportPanels = document.querySelectorAll('.report-panel');
+
+  function selectReport(id, pushHash) {
+    if (!reportTabs.length || !reportPanels.length) return;
+    let matched = false;
+    reportPanels.forEach(function (panel) {
+      const isTarget = panel.id === id;
+      panel.hidden = !isTarget;
+      if (isTarget) matched = true;
+    });
+    if (!matched && reportPanels[0]) {
+      reportPanels[0].hidden = false;
+      id = reportPanels[0].id;
+    }
+    reportTabs.forEach(function (tab) {
+      const isTarget = tab.getAttribute('data-report') === id;
+      tab.classList.toggle('active', isTarget);
+      tab.setAttribute('aria-selected', String(isTarget));
+    });
+    if (pushHash && history.replaceState) {
+      history.replaceState(null, '', '#' + id);
+    }
+  }
+
+  if (reportTabs.length && reportPanels.length) {
+    reportTabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        const id = tab.getAttribute('data-report');
+        if (id) selectReport(id, true);
+      });
+    });
+
+    const initialHash = window.location.hash ? window.location.hash.slice(1) : '';
+    const validIds = ['edora', 'burgundy', 'splendor', 'vulture', 'skullking', 'azul'];
+    if (validIds.indexOf(initialHash) !== -1) {
+      selectReport(initialHash, false);
+    }
+  }
+
   // Backstage Lock Gate (secret.html)
   const gateSection = document.getElementById('secret-gate');
   const contentSection = document.getElementById('secret-content');

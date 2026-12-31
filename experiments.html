@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=16">
+  <link rel="stylesheet" href="assets/css/style.css?v=17">
 </head>
 <body data-lang="ja">
   <div class="page">
@@ -69,24 +69,12 @@
 
         <nav class="toc-links" aria-label="Experiment index">
           <a href="#replays">
-            <span class="lang-ja">インタラクティブ・リプレイ</span>
-            <span class="lang-en">Interactive Replays</span>
+            <span class="lang-ja">AI 対局リプレイ (6作品)</span>
+            <span class="lang-en">Interactive Replays (6 Games)</span>
           </a>
-          <a href="#edora">
-            <span class="lang-ja">01. エドラの祭司</span>
-            <span class="lang-en">01. The Druids of Edora</span>
-          </a>
-          <a href="#burgundy">
-            <span class="lang-ja">02. ブルゴーニュの城</span>
-            <span class="lang-en">02. Castles of Burgundy</span>
-          </a>
-          <a href="#splendor">
-            <span class="lang-ja">03. 宝石の煌き</span>
-            <span class="lang-en">03. Splendor</span>
-          </a>
-          <a href="#vulture">
-            <span class="lang-ja">04. ハゲタカの餌食</span>
-            <span class="lang-en">04. Hol&apos;s der Geier</span>
+          <a href="#reports">
+            <span class="lang-ja">実験レポート (6本)</span>
+            <span class="lang-en">Experiment Reports (6)</span>
           </a>
         </nav>
       </section>
@@ -168,9 +156,46 @@
       </section>
 
       <!-- =========================================================
+           Experiment Reports (Tabbed: 6 Games)
+      ========================================================= -->
+      <section id="reports" class="section reports-nav-section">
+        <div class="section-head">
+          <h2>
+            <span class="lang-ja">実験レポート</span>
+            <span class="lang-en">Experiment Reports</span>
+          </h2>
+          <span class="report-count">
+            <span class="lang-ja">全6本（タブで切替）</span>
+            <span class="lang-en">6 Reports (Select tab)</span>
+          </span>
+        </div>
+
+        <div class="replay-tabs" id="report-tabs" role="tablist" aria-label="Experiment reports">
+          <button type="button" class="replay-tab active" role="tab" aria-selected="true" data-report="edora">
+            <span class="lang-ja">01. エドラの祭司</span><span class="lang-en">01. Edora</span>
+          </button>
+          <button type="button" class="replay-tab" role="tab" aria-selected="false" data-report="burgundy">
+            <span class="lang-ja">02. ブルゴーニュの城</span><span class="lang-en">02. Burgundy</span>
+          </button>
+          <button type="button" class="replay-tab" role="tab" aria-selected="false" data-report="splendor">
+            <span class="lang-ja">03. 宝石の煌き</span><span class="lang-en">03. Splendor</span>
+          </button>
+          <button type="button" class="replay-tab" role="tab" aria-selected="false" data-report="vulture">
+            <span class="lang-ja">04. ハゲタカの餌食</span><span class="lang-en">04. Hol&apos;s der Geier</span>
+          </button>
+          <button type="button" class="replay-tab" role="tab" aria-selected="false" data-report="skullking">
+            <span class="lang-ja">05. スカルキング</span><span class="lang-en">05. Skull King</span>
+          </button>
+          <button type="button" class="replay-tab" role="tab" aria-selected="false" data-report="azul">
+            <span class="lang-ja">06. アズール</span><span class="lang-en">06. Azul</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- =========================================================
            EXP-01: The Druids of Edora
       ========================================================= -->
-      <section id="edora" class="section report">
+      <section id="edora" class="section report report-panel">
         <div class="report-head">
           <span class="report-id">EXP-01 &middot; 2026.12</span>
           <span class="report-meta">
@@ -285,7 +310,7 @@
       <!-- =========================================================
            EXP-02: The Castles of Burgundy
       ========================================================= -->
-      <section id="burgundy" class="section report">
+      <section id="burgundy" class="section report report-panel" hidden>
         <div class="report-head">
           <span class="report-id">EXP-02 &middot; 2026.12</span>
           <span class="report-meta">
@@ -374,7 +399,7 @@
       <!-- =========================================================
            EXP-03: Splendor (4-Player)
       ========================================================= -->
-      <section id="splendor" class="section report">
+      <section id="splendor" class="section report report-panel" hidden>
         <div class="report-head">
           <span class="report-id">EXP-03 &middot; 2026.12</span>
           <span class="report-meta">
@@ -463,7 +488,7 @@
       <!-- =========================================================
            EXP-04: Hol's der Geier (5-Player)
       ========================================================= -->
-      <section id="vulture" class="section report">
+      <section id="vulture" class="section report report-panel" hidden>
         <div class="report-head">
           <span class="report-id">EXP-04 &middot; 2026.12</span>
           <span class="report-meta">
@@ -549,6 +574,149 @@
           </figure>
         </div>
       </section>
+
+      <!-- =========================================================
+           EXP-05: Skull King (4-Player)
+      ========================================================= -->
+      <section id="skullking" class="section report report-panel" hidden>
+        <div class="report-head">
+          <span class="report-id">EXP-05 &middot; 2026.12</span>
+          <span class="report-meta">
+            <span class="lang-ja">4人戦・公式66枚 / C++ 176万step/s / 6卓&times;2,000局評価</span>
+            <span class="lang-en">4-Player 66-Card Deck / C++ 1.76M steps/s / 2,000 games &times; 6 tables</span>
+          </span>
+        </div>
+
+        <h2>
+          <span class="lang-ja">『スカルキング』4人戦：0ビッドの最適期待値とオンライン適応ビッド術</span>
+          <span class="lang-en">Skull King (4P): Optimal Zero-Bid Rates &amp; Online Bid-Adaptive Meta-AI</span>
+        </h2>
+
+        <div class="report-block">
+          <h3>
+            <span class="lang-ja">実験設計：GTO vs 専用Exploiter vs オンライン適応 Meta-AI</span>
+            <span class="lang-en">Experimental Design: GTO vs. Exploiter vs. Adaptive Meta-AI</span>
+          </h3>
+          <p>
+            <span class="lang-ja">
+              公式66枚デッキ（4スート&times;13＋逃走5＋海賊5＋人魚2＋スカルキング1＋ティグレス1）の全ルールを毎秒176万ステップの C++17 シミュレータで再現し、GTO均衡AI（Fictitious Self-Play）、人間タイプ別 Exploiter、相手の過去ラウンドのビッド癖を見てビッド水準を自動調整するオンライン適応 Meta-AI を6種類の卓で各 2,000局（理論勝率 25.0%）評価した。
+            </span>
+            <span class="lang-en">
+              Implemented the full 66-card official deck in a 1.76M steps/s C++17 simulator, evaluating GTO Equilibrium AI, specialized Exploiters, and an Online Adaptive Meta-AI across 6 opponent tables (2,000 games each, baseline win rate 25.0%).
+            </span>
+          </p>
+        </div>
+
+        <div class="report-block">
+          <h3>
+            <span class="lang-ja">結果：Meta-AI が全人間卓で GTO を +19〜+25%pt 圧倒（152〜171点）</span>
+            <span class="lang-en">Results: Adaptive Meta-AI Outperforms GTO by +19 to +25%pt Across All Human Tables</span>
+          </h3>
+          <div class="table-wrap">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th><span class="lang-ja">対戦相手の卓（他3人）</span><span class="lang-en">Opponent Table (3 others)</span></th>
+                  <th>GTO AI</th>
+                  <th><strong><span class="lang-ja">オンライン適応 Meta-AI</span><span class="lang-en">Adaptive Meta-AI</span></strong></th>
+                  <th><span class="lang-ja">専用Exploiter</span><span class="lang-en">Oracle Exploiter</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="lang-ja">強気・過大ビッド卓</span><span class="lang-en">Over-Bidders</span></td><td>59.8% (87pt)</td><td><strong>83.5% (161pt)</strong></td><td>86.7% (167pt)</td></tr>
+                <tr><td><span class="lang-ja">0ビッド大好き卓</span><span class="lang-en">Zero-Bid Lovers</span></td><td>43.0% (88pt)</td><td><strong>67.4% (152pt)</strong></td><td>62.4% (135pt)</td></tr>
+                <tr><td><span class="lang-ja">ビビり・過小ビッド卓</span><span class="lang-en">Under-Bidders</span></td><td>56.9% (109pt)</td><td><strong>75.6% (160pt)</strong></td><td>73.4% (143pt)</td></tr>
+                <tr><td><span class="lang-ja">堅実中級者卓</span><span class="lang-en">Solid Regulars</span></td><td>45.6% (111pt)</td><td><strong>70.9% (171pt)</strong></td><td>—</td></tr>
+                <tr><td><strong><span class="lang-ja">混合卓（3種ミックス）</span><span class="lang-en">Mixed Human Table</span></strong></td><td>52.2% (107pt)</td><td><strong>74.4% (158pt)</strong></td><td>—</td></tr>
+                <tr><td><span class="lang-ja">GTO均衡卓（最強相手）</span><span class="lang-en">GTO Table</span></td><td><strong>27.4% (113pt)</strong></td><td>21.3% (89pt)</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="report-list">
+            <li>
+              <span class="lang-ja"><strong>0ビッドの最適ライン（GTO基準）：</strong>R1 は <strong>77.2%</strong>、R2 は <strong>65.1%</strong>、R3 は <strong>47.2%</strong> と序盤は極めて強力で、R10 では <strong>5.1%</strong> まで絞る。1ゲーム平均 2.8〜3.0回宣言し、成功率は GTO 74.1% / Meta-AI 78.0〜83.4%。</span>
+              <span class="lang-en"><strong>Optimal Zero-Bid Schedule (GTO)</strong>: <strong>77.2%</strong> in R1, <strong>65.1%</strong> in R2, <strong>47.2%</strong> in R3, tapering to <strong>5.1%</strong> in R10—averaging 2.8–3.0 zero bids per game with 74.1% (GTO) to 78.0–83.4% (Meta-AI) success rate.</span>
+            </li>
+            <li>
+              <span class="lang-ja"><strong>ラウンド2以降の動的ビッド調整：</strong>強気・過大ビッド卓では R10 平均ビッドを <strong>3.60 トリック</strong>（均等配分 <code>R/4 = 2.5</code> より +1.1）まで引き上げ、過小・0ビッド卓では相手が避けたトリックを的確に回収して +50〜+70点の差をつけた。</span>
+              <span class="lang-en"><strong>Dynamic Bid Adaptation</strong>: Against over-bidders, Meta-AI raises R10 mean bids to <strong>3.60</strong> (+1.1 above <code>R/4</code>); against under-bidders, it sweeps uncontested tricks for +50–70 extra points.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="fig-grid">
+          <figure class="report-fig">
+            <img src="assets/img/experiments/skullking/fig1_gto_vs_meta_vs_exploit.png" alt="スカルキング GTO vs 適応Meta-AI vs 専用Exploiter" loading="lazy">
+            <figcaption><span class="lang-ja">6種類の卓における GTO / 適応 Meta-AI / 専用Exploiter 勝率</span><span class="lang-en">Win-rate comparison across 6 opponent tables</span></figcaption>
+          </figure>
+          <figure class="report-fig">
+            <img src="assets/img/experiments/skullking/fig2_zero_bid_and_adaptation.png" alt="ラウンド別0ビッド率と平均ビッド数" loading="lazy">
+            <figcaption><span class="lang-ja">ラウンド別の0ビッド宣言率 &amp; 平均ビッド数の適応シフト</span><span class="lang-en">Zero-bid rates &amp; adaptive mean bid shifts by round</span></figcaption>
+          </figure>
+          <figure class="report-fig">
+            <img src="assets/img/experiments/skullking/fig3_hit_rate_and_scores.png" alt="的中率と最終スコア比較" loading="lazy">
+            <figcaption><span class="lang-ja">ビッド的中率と10ラウンド合計スコアの比較</span><span class="lang-en">Bid hit rates &amp; 10-round total scores</span></figcaption>
+          </figure>
+          <figure class="report-fig">
+            <img src="assets/img/experiments/skullking/fig4_overfitting_check.png" alt="決め打ちExploiterの過学習チェック" loading="lazy">
+            <figcaption><span class="lang-ja">専用Exploiterの過学習リスク（対GTO卓 4.7% / -26.8点）</span><span class="lang-en">Exploiter overfitting risk (4.7% / -26.8pt vs. GTO)</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           EXP-06: Azul (3-Player & 4-Player)
+      ========================================================= -->
+      <section id="azul" class="section report report-panel" hidden>
+        <div class="report-head">
+          <span class="report-id">EXP-06 &middot; 2026.12</span>
+          <span class="report-meta">
+            <span class="lang-ja">3人戦・4人戦 / C++17 (libazul.so) / MaskPPO &amp; Batched Gumbel AlphaZero</span>
+            <span class="lang-en">3P &amp; 4P / C++17 (libazul.so) / MaskPPO &amp; Batched Gumbel AlphaZero</span>
+          </span>
+        </div>
+
+        <h2>
+          <span class="lang-ja">『アズール（Azul）』3人戦・4人戦：タイルドラフト＆壁面配置の強化学習</span>
+          <span class="lang-en">Azul (3P &amp; 4P): Reinforcement Learning for Tile Drafting &amp; Wall Tiling</span>
+        </h2>
+
+        <div class="report-block">
+          <h3>
+            <span class="lang-ja">実験設計とアーキテクチャ</span>
+            <span class="lang-en">Architecture &amp; Simulator Setup</span>
+          </h3>
+          <p>
+            <span class="lang-ja">
+              工場ディスプレイからのタイル取得、中央場への流出、パターンライン配置、マイナス列（床ライン）、壁面ボーナス計算までを C++17（<code>azul_core.cpp</code> / <code>libazul.so</code>）で高速実装し、3人戦・4人戦の双方に対応する強化学習パイプラインを構築した。
+            </span>
+            <span class="lang-en">
+              Implemented full Azul rules—factory drafting, center pool overflow, pattern lines, floor penalties, and wall-tiling bonuses—in a fast C++17 core (<code>libazul.cpp</code> / <code>libazul.so</code>) supporting both 3-player and 4-player training.
+            </span>
+          </p>
+        </div>
+
+        <div class="report-block">
+          <h3>
+            <span class="lang-ja">モデル・学習パイプライン</span>
+            <span class="lang-en">Model &amp; Training Pipeline</span>
+          </h3>
+          <ul class="report-list">
+            <li>
+              <span class="lang-ja"><strong>ネットワーク構造（<code>AzulResNet</code>）：</strong>6ブロック・512次元の Pre-LN Residual MLP により、339次元の盤面観測（工場・中央場・各プレイヤーの壁面・パターンライン・手番情報）から 300次元の合法手方策と 4人分の価値ヘッドを予測。</span>
+              <span class="lang-en"><strong>Network (<code>AzulResNet</code>)</strong>: A 6-block, 512-dim Pre-LN Residual MLP mapping 339-dim board observations to a 300-action policy head and 4-player value head.</span>
+            </li>
+            <li>
+              <span class="lang-ja"><strong>2段階学習（MaskPPO &rarr; Batched Gumbel AlphaZero）：</strong>Phase 1 の MaskPPO（305イテレーション）に加え、Phase 2 では 64シミュレーション・上位16候補行動（<code>max_considered_actions=16</code>）による Batched Gumbel AlphaZero（300イテレーション）を学習し、中央列（完成ボーナス）重視の配置と先手取りのバランスを自動獲得した。</span>
+              <span class="lang-en"><strong>Two-Phase Training</strong>: Trained MaskPPO (305 iterations) followed by Batched Gumbel AlphaZero (300 iterations, 64 MCTS simulations, <code>max_considered_actions=16</code>), learning center-column prioritization and first-player marker trade-offs.</span>
+            </li>
+            <li>
+              <span class="lang-ja"><strong>対局確認：</strong>ページ上部の「AI 対局リプレイ・プレビュー」から <code>アズール (4P / AZ)</code> の実際の対局ステップを再生可能（定量統計レポートは順次追記予定）。</span>
+              <span class="lang-en"><strong>Interactive Replay</strong>: Actual 4-player AlphaZero match steps can be inspected in the Interactive Replay Preview above (large-scale statistical study forthcoming).</span>
+            </li>
+          </ul>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -559,6 +727,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/main.js?v=16"></script>
+  <script src="assets/js/main.js?v=17"></script>
 </body>
 </html>

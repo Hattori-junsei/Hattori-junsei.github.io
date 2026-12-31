@@ -740,6 +740,29 @@ a:hover {
   border: none;
 }
 
+.reports-nav-section {
+  padding-bottom: 18px;
+  border-bottom: none;
+}
+
+.reports-nav-section .replay-tabs {
+  margin-bottom: 0;
+}
+
+.report-count {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.report-panel {
+  padding-top: 20px;
+}
+
+.report-panel[hidden] {
+  display: none;
+}
+
 /* Toast */
 .toast {
   position: fixed;
