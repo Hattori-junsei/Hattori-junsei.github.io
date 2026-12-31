@@ -4,17 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>実験ノート — 服部 隼世 / Junsei Hattori</title>
-  <meta name="description" content="服部 隼世 (Junsei Hattori) によるボードゲームAI・強化学習・最適化の実験レポート集（エドラの祭司・アズール・ハゲタカの餌食）">
+  <meta name="description" content="服部 隼世 (Junsei Hattori) によるボードゲーム強化学習AI実験レポート（エドラの祭司・ブルゴーニュの城・宝石の煌き・ハゲタカの餌食）">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hattori-junsei.github.io/experiments.html">
   <meta property="og:title" content="実験ノート — 服部 隼世 / Junsei Hattori">
-  <meta property="og:description" content="エドラの祭司・アズール・ハゲタカの餌食など、ボードゲームの強化学習・最適化実験レポート。">
+  <meta property="og:description" content="エドラの祭司・ブルゴーニュの城・宝石の煌き・ハゲタカの餌食を自作C++シミュレータ×強化学習で定量検証した実験レポート集。">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=14">
+  <link rel="stylesheet" href="assets/css/style.css?v=15">
 </head>
 <body data-lang="ja">
   <div class="page">
@@ -60,10 +60,10 @@
         </h1>
         <p class="summary">
           <span class="lang-ja">
-            ボードゲームを題材にした強化学習・探索・最適化の実験ログとレポートです。ゲームごとの構造的な難しさ（多人数戦・同時手番・不完全情報・組み合わせ最適化）に対して、シミュレータ設計から学習手法の比較・定量評価までをまとめています。
+            自作の高速 C++17 シミュレータと強化学習AI（定石・枝刈りなし、ゼロからの自己対戦）を用いて、ボードゲームの戦略構造・運と実力の境界・最適定石を数千〜十数万局規模で定量検証した技術レポート集です。
           </span>
           <span class="lang-en">
-            Experimental logs and technical reports on reinforcement learning, search, and optimization for board games—covering simulator engineering, algorithmic trade-offs, and quantitative evaluations across multi-player and imperfect-information settings.
+            Technical reports analyzing board game strategy, luck vs. skill, and equilibrium behavior using custom high-speed C++17 simulators and reinforcement learning agents trained from scratch without human heuristics.
           </span>
         </p>
 
@@ -72,213 +72,401 @@
             <span class="lang-ja">01. エドラの祭司</span>
             <span class="lang-en">01. The Druids of Edora</span>
           </a>
-          <a href="#azul">
-            <span class="lang-ja">02. アズール</span>
-            <span class="lang-en">02. Azul</span>
+          <a href="#burgundy">
+            <span class="lang-ja">02. ブルゴーニュの城</span>
+            <span class="lang-en">02. Castles of Burgundy</span>
           </a>
-          <a href="#raj">
-            <span class="lang-ja">03. ハゲタカの餌食</span>
-            <span class="lang-en">03. Raj (Hol&apos;s der Geier)</span>
+          <a href="#splendor">
+            <span class="lang-ja">03. 宝石の煌き</span>
+            <span class="lang-en">03. Splendor</span>
+          </a>
+          <a href="#vulture">
+            <span class="lang-ja">04. ハゲタカの餌食</span>
+            <span class="lang-en">04. Hol&apos;s der Geier</span>
           </a>
         </nav>
       </section>
 
-      <!-- 01. The Druids of Edora -->
+      <!-- =========================================================
+           EXP-01: The Druids of Edora
+      ========================================================= -->
       <section id="edora" class="section report">
         <div class="report-head">
-          <span class="report-id">EXP-01 &middot; 2026</span>
+          <span class="report-id">EXP-01 &middot; 2026.12</span>
           <span class="report-meta">
-            <span class="lang-ja">4人戦 / MaskPPO &middot; Gumbel AlphaZero &middot; C++17</span>
-            <span class="lang-en">4-Player / MaskPPO &middot; Gumbel AlphaZero &middot; C++17</span>
+            <span class="lang-ja">4人戦 / MaskPPO 500万step &rarr; Gumbel AlphaZero 8,000局 / 1,000局(4,000人分)検証</span>
+            <span class="lang-en">4-Player / MaskPPO 5M steps &rarr; Gumbel AZ 8,000 games / 1,000-game (4,000-player) study</span>
           </span>
         </div>
 
         <h2>
-          <span class="lang-ja">エドラの祭司（The Druids of Edora）の学習・高速化実験</span>
-          <span class="lang-en">The Druids of Edora: RL &amp; High-Speed Simulation</span>
+          <span class="lang-ja">『エドラの祭司』は結局ダイス運ゲーなのか？ 1,000局・4,000人分での定量検証</span>
+          <span class="lang-en">How Much Does Dice Luck Matter in The Druids of Edora? (1,000 Games / 4,000 Players)</span>
         </h2>
 
         <div class="report-block">
           <h3>
-            <span class="lang-ja">対象と課題</span>
-            <span class="lang-en">Problem Setting</span>
+            <span class="lang-ja">検証背景とモデル</span>
+            <span class="lang-en">Setup &amp; Model</span>
           </h3>
           <p>
             <span class="lang-ja">
-              4人戦かつ複雑なリソース管理・配置要素を持つ中〜重量級ボードゲーム。多人数戦ゆえの報酬の遅延や非定常性に加え、フェーズごとに大きく変化する合法手制約（Action Masking）と、1ゲームあたりの長いロールアウト時間が学習のボトルネックとなる。
+              開始時に自分のダイス13個をすべて振り切って公開する『エドラの祭司』について、「結局高い目を振った人が勝つのでは？」という疑問を検証。OpenMP 並列の C++17 シミュレータ上で <strong>Graph-biased Transformer（約534万パラメータ）</strong> を MaskPPO（500万ステップ）&rarr; Gumbel AlphaZero（8,000局）で学習させ、学習済みAI同士で <strong>1,000局（4,000プレイヤー分）</strong> を対戦させた。
             </span>
             <span class="lang-en">
-              A 4-player strategy board game involving multi-phase resource management and placement. Key challenges include delayed multi-agent rewards, phase-dependent legal action constraints (Action Masking), and rollout throughput bottlenecks.
+              In The Druids of Edora, players roll all 13 dice at the start of the game. Using an OpenMP-parallel C++17 simulator and a 5.34M-parameter Graph-biased Transformer trained via MaskPPO (5M steps) &rarr; Gumbel AlphaZero (8,000 games), we evaluated 1,000 self-play games (4,000 player records) to quantify the impact of initial dice rolls.
             </span>
           </p>
         </div>
 
         <div class="report-block">
           <h3>
-            <span class="lang-ja">実装・最適化のアプローチ</span>
-            <span class="lang-en">Approach &amp; Engineering</span>
+            <span class="lang-ja">発見①：初期ダイス平均値で勝率 2.8倍差（11.9% vs 33.6%）</span>
+            <span class="lang-en">Finding 1: Initial Dice Mean Drives a 2.8x Win-Rate Gap (11.9% vs. 33.6%)</span>
           </h3>
-          <!-- 編集ポイント: 実験で工夫した条件やハイパーパラメータ等を追記してください -->
-          <ul class="report-list">
-            <li>
-              <span class="lang-ja"><strong>シミュレータ高速化</strong>：Python リファレンス実装（厳密なルール検証用）と並行し、OpenMP 並列の C++17 コア（<code>libedora.so</code>）を構築してロールアウトを高速化。</span>
-              <span class="lang-en"><strong>Simulator Acceleration</strong>: Built an OpenMP-parallel C++17 core (<code>libedora.so</code>) alongside a Python reference engine verified by rule-consistency unit tests.</span>
-            </li>
-            <li>
-              <span class="lang-ja"><strong>モデル構造</strong>：24&times;24 エッジバイアス付き 6層 <code>EdoraGraphTransformer</code> により、盤面ノード間の関係性と 57 トークン観測をエンコード。</span>
-              <span class="lang-en"><strong>Architecture</strong>: Encoded board relationships and 57-token observations using a 6-layer <code>EdoraGraphTransformer</code> with 24&times;24 edge biases.</span>
-            </li>
-            <li>
-              <span class="lang-ja"><strong>2段階学習</strong>：Phase 1 の MaskPPO で基礎方策を獲得した後、Phase 2 の Batched Gumbel AlphaZero へウォームスタート接続。</span>
-              <span class="lang-en"><strong>Two-Phase Training</strong>: Warm-started Phase 2 Batched Gumbel AlphaZero from Phase 1 MaskPPO checkpoints.</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="report-block">
-          <h3>
-            <span class="lang-ja">実験結果・比較（記入枠）</span>
-            <span class="lang-en">Results &amp; Benchmarks (Template)</span>
-          </h3>
-          <!-- 編集ポイント: 実測したステップ/秒や勝率・平均スコアを入れてください -->
           <div class="table-wrap">
             <table class="report-table">
               <thead>
                 <tr>
-                  <th><span class="lang-ja">構成 / 手法</span><span class="lang-en">Configuration</span></th>
-                  <th><span class="lang-ja">スループット</span><span class="lang-en">Throughput</span></th>
-                  <th><span class="lang-ja">評価指標（対ランダム等）</span><span class="lang-en">Evaluation</span></th>
-                  <th><span class="lang-ja">メモ</span><span class="lang-en">Notes</span></th>
+                  <th><span class="lang-ja">初期13個の平均値</span><span class="lang-en">Initial 13-Dice Mean</span></th>
+                  <th>n</th>
+                  <th><span class="lang-ja">平均最終VP (&plusmn;95%CI)</span><span class="lang-en">Mean VP (&plusmn;95%CI)</span></th>
+                  <th><span class="lang-ja">4人戦勝率</span><span class="lang-en">Win Rate</span></th>
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td>Python Sim + MaskPPO</td>
-                  <td>TBD</td>
-                  <td>TBD</td>
-                  <td><span class="lang-ja">ベースライン検証用</span><span class="lang-en">Baseline verification</span></td>
-                </tr>
-                <tr>
-                  <td>C++17 (OpenMP) + MaskPPO</td>
-                  <td>TBD</td>
-                  <td>TBD</td>
-                  <td><span class="lang-ja">Phase 1 本学習</span><span class="lang-en">Phase 1 training</span></td>
-                </tr>
-                <tr>
-                  <td>Batched Gumbel AlphaZero</td>
-                  <td>TBD</td>
-                  <td>TBD</td>
-                  <td><span class="lang-ja">Phase 2（ウォームスタート）</span><span class="lang-en">Phase 2 warm-start</span></td>
-                </tr>
+                <tr><td>&lt; 2.9</td><td>387</td><td>79.0 (&plusmn;5.1)</td><td><strong>11.9%</strong> (&plusmn;3.2%)</td></tr>
+                <tr><td>2.9 – 3.2</td><td>679</td><td>93.0 (&plusmn;4.1)</td><td>17.2% (&plusmn;2.8%)</td></tr>
+                <tr><td>3.2 – 3.5</td><td>976</td><td>106.0 (&plusmn;3.4)</td><td>25.2% (&plusmn;2.7%)</td></tr>
+                <tr><td>3.5 – 3.8</td><td>949</td><td>114.8 (&plusmn;3.3)</td><td>27.5% (&plusmn;2.8%)</td></tr>
+                <tr><td>3.8 – 4.1</td><td>634</td><td>121.9 (&plusmn;4.0)</td><td>32.2% (&plusmn;3.6%)</td></tr>
+                <tr><td>&ge; 4.1</td><td>375</td><td><strong>124.5</strong> (&plusmn;5.0)</td><td><strong>33.6%</strong> (&plusmn;4.8%)</td></tr>
               </tbody>
             </table>
           </div>
+          <p class="report-subnote">
+            <span class="lang-ja">主要得点源（祠の最終支配・競合+2VP・ルーン石）が高い出目に直結するため、高出目のメリットが食料コスト増を上回りやすい。</span>
+            <span class="lang-en">Major scoring sources (shrine control, majority ties, runestones) scale directly with high die faces, outweighing the extra food cost.</span>
+          </p>
+        </div>
+
+        <div class="report-block">
+          <h3>
+            <span class="lang-ja">発見②：同じ中出目でも「3・4ばかり」は勝率 17.1%、「1・2と5・6の二極化」は 31.1%</span>
+            <span class="lang-en">Finding 2: The Polarization Law — Mid-Only (3s &amp; 4s) Is the Weakest</span>
+          </h3>
+          <div class="table-wrap">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th><span class="lang-ja">中出目帯（3.2–3.8）のばらつき</span><span class="lang-en">Mid-Mean (3.2–3.8) Spread</span></th>
+                  <th>n</th>
+                  <th><span class="lang-ja">平均VP</span><span class="lang-en">Mean VP</span></th>
+                  <th><span class="lang-ja">勝率</span><span class="lang-en">Win Rate</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="lang-ja">狭い（std &lt; 1.5：3・4ばかり）</span><span class="lang-en">Narrow (std &lt; 1.5: mostly 3s/4s)</span></td><td>420</td><td>97.3 VP</td><td><strong>17.1%</strong></td></tr>
+                <tr><td><span class="lang-ja">普通（std 1.5–1.8）</span><span class="lang-en">Balanced (std 1.5–1.8)</span></td><td>943</td><td>111.1 VP</td><td>27.6%</td></tr>
+                <tr><td><span class="lang-ja">極端（std &gt; 1.8：1・2と5・6に二極化）</span><span class="lang-en">Polarized (std &gt; 1.8: 1s/2s &amp; 5s/6s)</span></td><td>562</td><td><strong>118.9 VP</strong></td><td><strong>31.1%</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="report-subnote">
+            <span class="lang-ja">
+              「勝負したい祠やルーン石には 5・6、食料節約には 1・2」と使い分けられる高分散配牌に対し、3・4ばかりは食料を食う割に競合で負けるため最も苦しい。また初手4個合計（＝スタートプレイヤー権）は最終VPと相関 <code>r = +0.250</code> を示し、先手プレイヤーは <strong>勝率 37.0% / 平均 136.4 VP</strong>（他3人 21.0% / 97.9 VP）となった。低出目時、AIはルーン石（2.73&rarr;1.83個）を抑えて出目非依存の <strong>アミュレット（1.66&rarr;2.02個）</strong> へ戦略を切り替えている。
+            </span>
+            <span class="lang-en">
+              Polarized dice pools let the agent deploy 5s/6s on contested shrines and 1s/2s to save food, whereas 3s/4s pay moderate food without winning ties. Starting player (highest initial 4-dice sum, <code>r = +0.250</code> with VP) achieved <strong>37.0% win rate / 136.4 VP</strong> vs. 21.0% / 97.9 VP for others. With low dice, the AI shifts from runestones (2.73&rarr;1.83) to dice-independent amulets (1.66&rarr;2.02).
+            </span>
+          </p>
+        </div>
+
+        <div class="fig-grid">
+          <figure class="report-fig">
+            <img src="assets/img/experiments/edora/fig1_mean_vp_win.png" alt="初期ダイス平均値 vs 最終VP・勝率" loading="lazy">
+            <figcaption><span class="lang-ja">初期ダイス13個の平均値と最終VP・勝率</span><span class="lang-en">Initial 13-dice mean vs. final VP &amp; win rate</span></figcaption>
+          </figure>
+          <figure class="report-fig">
+            <img src="assets/img/experiments/edora/fig2_mean_x_std_heatmap.png" alt="平均値 × ばらつき ヒートマップ" loading="lazy">
+            <figcaption><span class="lang-ja">平均値 &times; 標準偏差（二極化）ヒートマップ</span><span class="lang-en">Mean &times; standard deviation (polarization) heatmap</span></figcaption>
+          </figure>
+          <figure class="report-fig">
+            <img src="assets/img/experiments/edora/fig3_correlations.png" alt="ダイス特徴量とVP・勝率の相関" loading="lazy">
+            <figcaption><span class="lang-ja">ダイス特徴量とVP・勝率の相関係数</span><span class="lang-en">Correlations of dice features with VP &amp; win rate</span></figcaption>
+          </figure>
+          <figure class="report-fig">
+            <img src="assets/img/experiments/edora/fig4_strategy_by_dice.png" alt="ダイス目によるAI立ち回り変化" loading="lazy">
+            <figcaption><span class="lang-ja">初期ダイス平均値によるAIの立ち回り変化</span><span class="lang-en">AI strategic shift across dice quality tiers</span></figcaption>
+          </figure>
         </div>
       </section>
 
-      <!-- 02. Azul -->
-      <section id="azul" class="section report">
+      <!-- =========================================================
+           EXP-02: The Castles of Burgundy
+      ========================================================= -->
+      <section id="burgundy" class="section report">
         <div class="report-head">
-          <span class="report-id">EXP-02 &middot; 2026</span>
+          <span class="report-id">EXP-02 &middot; 2026.12</span>
           <span class="report-meta">
-            <span class="lang-ja">2〜4人戦 / タイルドラフト・組み合わせ最適化</span>
-            <span class="lang-en">2–4 Players / Tile Drafting &amp; Combinatorial Optimization</span>
+            <span class="lang-ja">4人戦 Board #1 / MaskPPO 2,500万step / 1,000局(4,000人分)検証</span>
+            <span class="lang-en">4-Player Board #1 / MaskPPO 25M steps / 1,000-game (4,000-player) study</span>
           </span>
         </div>
 
         <h2>
-          <span class="lang-ja">アズール（Azul）の探索・方策最適化実験</span>
-          <span class="lang-en">Azul: Tile Drafting &amp; Policy Optimization</span>
+          <span class="lang-ja">『ブルゴーニュの城』4人戦：ダイス運ゼロの証明・船の「U字の罠」・最強知識タイル</span>
+          <span class="lang-en">The Castles of Burgundy (4P): Zero Dice Luck, the Ship U-Curve Trap &amp; Knowledge Rankings</span>
         </h2>
 
         <div class="report-block">
           <h3>
-            <span class="lang-ja">対象と課題</span>
-            <span class="lang-en">Problem Setting</span>
+            <span class="lang-ja">検証背景と対比</span>
+            <span class="lang-en">Setup &amp; Key Contrast</span>
           </h3>
           <p>
             <span class="lang-ja">
-              工場ディスプレイからのタイル取得とパターンライン配置の最適化を行うゲーム。完全情報でありながら「相手の欲しいタイルを奪う／マイナス点を押し付ける」インタラクションが強く、終盤の完成ボーナスを見越した先読みと盤面評価が重要になる。
+              全164枚タイル（建物8種・知識26種・家畜4種・船・城・鉱山）と統一領地ボード（Board #1 / 37ヘクス）を C++17 で完全再現し、MaskPPO（2,500万ステップ）による 1,000局（平均 162.0 VP / 勝者平均 182.7 VP / 最高 229 VP）を分析。同じステファン・フェルト作でも、50個の通常ダイス合計値と最終VPの相関は <strong><code>r = -0.005</code>（完全無相関）</strong> であり、『エドラの祭司』と対照的にダイス運の影響が完全に排除された設計であることを数学的に確認した。
             </span>
             <span class="lang-en">
-              A tile-drafting and pattern-building game. Despite being perfect-information, strong opponent interaction (denying tiles and forcing floor-line penalties) requires lookahead that balances immediate scoring with end-game row/column/color bonuses.
+              We implemented all 164 tiles and Board #1 (37 hexes) in C++17 and trained a 4-player MaskPPO agent for 25M steps (mean 162.0 VP, winners 182.7 VP). Across 1,000 games, total rolled dice sum showed <strong><code>r = -0.005</code></strong> correlation with final VP—proving zero dice-magnitude luck, in stark contrast to The Druids of Edora.
             </span>
           </p>
         </div>
 
         <div class="report-block">
           <h3>
-            <span class="lang-ja">実験ポイント（記入枠）</span>
-            <span class="lang-en">Experimental Notes (Template)</span>
+            <span class="lang-ja">主な発見：船（青）の「U字カーブ」と全城コンプリート・知識タイルTop5</span>
+            <span class="lang-en">Key Findings: Ship U-Curve, Castle Completion &amp; Top Knowledge Tiles</span>
           </h3>
-          <!-- 編集ポイント: アズールで試した探索手法・評価関数・RLの結果を書き換えてください -->
+          <div class="table-wrap">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th><span class="lang-ja">船の配置数</span><span class="lang-en">Ships Placed</span></th>
+                  <th>n</th>
+                  <th><span class="lang-ja">勝率</span><span class="lang-en">Win Rate</span></th>
+                  <th><span class="lang-ja">平均VP</span><span class="lang-en">Mean VP</span></th>
+                  <th><span class="lang-ja">戦略パターン</span><span class="lang-en">Pattern</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>0–2</td><td>908</td><td><strong>28.1%</strong></td><td>163.4</td><td><span class="lang-ja">川を捨て建物・家畜・知識に特化</span><span class="lang-en">Skip river; focus buildings/animals/knowledge</span></td></tr>
+                <tr><td>3</td><td>265</td><td>17.0%</td><td>154.1</td><td><span class="lang-ja">中途半端（エリア未完）</span><span class="lang-en">Incomplete river</span></td></tr>
+                <tr><td>4</td><td>188</td><td>9.0%</td><td>143.7</td><td><span class="lang-ja">中途半端（エリア未完）</span><span class="lang-en">Incomplete river</span></td></tr>
+                <tr><td>5</td><td>197</td><td><strong>5.6%</strong></td><td>139.5</td><td><span class="lang-ja">あと1隻で川未完＝最大の罠</span><span class="lang-en">1 short of completion (worst trap)</span></td></tr>
+                <tr><td>6 (<span class="lang-ja">完走</span><span class="lang-en">Full</span>)</td><td>2,442</td><td><strong>27.5%</strong></td><td><strong>165.5</strong></td><td><span class="lang-ja">6マス制覇＋商品大量売却（平均7.8枚）</span><span class="lang-en">Full 6-hex river + goods sales (avg 7.8)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
           <ul class="report-list">
             <li>
-              <span class="lang-ja"><strong>状態・行動表現</strong>：工場・中央場・各プレイヤーの壁面とマイナス列のエンコーディング設計。</span>
-              <span class="lang-en"><strong>State &amp; Action Representation</strong>: Encoding factory displays, center pool, pattern lines, wall states, and floor penalties.</span>
+              <span class="lang-ja"><strong>城コンプリート（全4城）：</strong>追加3城をすべて埋め切ったプレイヤー（n=1,905）は <strong>勝率 32.3% / 167.5 VP</strong>（0枚は 14.8% / 145.1 VP）。</span>
+              <span class="lang-en"><strong>Full Castles (4 total)</strong>: Completing all 3 extra castles raises win rate to <strong>32.3% (167.5 VP)</strong> vs. 14.8% (145.1 VP) with zero extra castles.</span>
             </li>
             <li>
-              <span class="lang-ja"><strong>探索 vs 学習の比較</strong>：ヒューリスティック評価・MCTS・強化学習方策の勝率・平均得点差の比較実験。</span>
-              <span class="lang-en"><strong>Search vs. Learning</strong>: Comparing heuristic evaluation, MCTS, and RL policies on win rate and score margin.</span>
-            </li>
-            <li>
-              <span class="lang-ja"><strong>観察された知見</strong>：<em>（ここに実験で得られた具体的な知見や失敗例を追記予定）</em></span>
-              <span class="lang-en"><strong>Key Findings</strong>: <em>(To be updated with concrete experimental findings and ablation results.)</em></span>
+              <span class="lang-ja"><strong>知識タイル最強 Top3（平均25.0%）：</strong>#15「売却商品種類&times;3VP」（<strong>勝率 43.9%, +12.3 VPリフト</strong>）、#24「家畜種類&times;4VP」（<strong>35.0%, +7.4 VP</strong>）、#14「労働者2&rarr;4個」（<strong>30.0%</strong>）。建物は監視塔（+2.6%pt）・市庁舎（+1.9%pt）・教会（+1.4%pt）が高評価。</span>
+              <span class="lang-en"><strong>Top Knowledge Tiles</strong>: #15 Sold goods types &times;3VP (<strong>43.9% win rate, +12.3 VP</strong>), #24 Animal types &times;4VP (<strong>35.0%, +7.4 VP</strong>), #14 Worker 2&rarr;4 (<strong>30.0%</strong>). Strongest buildings: Watchtower (+2.6%pt), City Hall (+1.9%pt), Church (+1.4%pt).</span>
             </li>
           </ul>
         </div>
+
+        <div class="fig-grid">
+          <figure class="report-fig">
+            <img src="assets/img/experiments/burgundy/fig4_dice_luck_vs_edora.png" alt="ブルゴーニュの城 vs エドラの祭司 ダイス運比較" loading="lazy">
+            <figcaption><span class="lang-ja">ダイス運比較：ブルゴーニュ (r=-0.005) vs エドラ (r=+0.51)</span><span class="lang-en">Dice luck comparison: Burgundy (r=-0.005) vs. Edora (r=+0.51)</span></figcaption>
+          </figure>
+          <figure class="report-fig">
+            <img src="assets/img/experiments/burgundy/fig3_seat_and_ships.png" alt="手番バランスと船のU字カーブ" loading="lazy">
+            <figcaption><span class="lang-ja">初期手番バランスと船配置数ごとの勝率（U字カーブ）</span><span class="lang-en">Turn-order balance &amp; ship placement U-curve</span></figcaption>
+          </figure>
+          <figure class="report-fig">
+            <img src="assets/img/experiments/burgundy/fig1_vp_and_colors.png" alt="勝者vs敗者の色別配置と得点源" loading="lazy">
+            <figcaption><span class="lang-ja">勝者 vs 敗者の色別配置枚数と得点源内訳</span><span class="lang-en">Winners vs. losers: tile colors &amp; VP breakdown</span></figcaption>
+          </figure>
+          <figure class="report-fig">
+            <img src="assets/img/experiments/burgundy/fig2_buildings_and_knowledge.png" alt="建物・知識タイルランキング" loading="lazy">
+            <figcaption><span class="lang-ja">建物8種の勝率リフト &amp; 知識タイル26種 Top10</span><span class="lang-en">Building win-rate lift &amp; Top 10 knowledge tiles</span></figcaption>
+          </figure>
+        </div>
       </section>
 
-      <!-- 03. Raj (Hol's der Geier) -->
-      <section id="raj" class="section report">
+      <!-- =========================================================
+           EXP-03: Splendor (4-Player)
+      ========================================================= -->
+      <section id="splendor" class="section report">
         <div class="report-head">
-          <span class="report-id">EXP-03 &middot; 2026</span>
+          <span class="report-id">EXP-03 &middot; 2026.12</span>
           <span class="report-meta">
-            <span class="lang-ja">同時手番・不完全情報 / 混合戦略・ゲーム理論</span>
-            <span class="lang-en">Simultaneous Move &amp; Imperfect Information / Mixed Strategy</span>
+            <span class="lang-ja">4人戦 / MaskPPO 1,500万step（約12万局） / 1,000局(4,000人分)検証</span>
+            <span class="lang-en">4-Player / MaskPPO 15M steps (~120k games) / 1,000-game (4,000-player) study</span>
           </span>
         </div>
 
         <h2>
-          <span class="lang-ja">ハゲタカの餌食（Raj）における同時手番・混合戦略実験</span>
-          <span class="lang-en">Raj (Hol&apos;s der Geier): Simultaneous-Move Strategy Optimization</span>
+          <span class="lang-ja">『宝石の煌き（Splendor）』4人戦を12万局以上打たせて分かった勝つための定石</span>
+          <span class="lang-en">Winning Heuristics Discovered Across 120,000+ Self-Play Games of 4-Player Splendor</span>
         </h2>
 
         <div class="report-block">
           <h3>
-            <span class="lang-ja">対象と課題</span>
-            <span class="lang-en">Problem Setting</span>
+            <span class="lang-ja">実験設定とモデル比較</span>
+            <span class="lang-en">Setup &amp; Model Selection</span>
           </h3>
           <p>
             <span class="lang-ja">
-              全員が同時に手札（1〜15）を出し合い、バッティング（同数値相殺）ルールのもとで得点カードを取り合う心理戦ゲーム。単純な期待値最大化や決定論的方策では相手に読まれて搾取されるため、相手の残札分布を踏まえた混合戦略の学習・近似が鍵となる。
+              公式90枚の発展カード・10枚の貴族タイルを C++ で完全再現し、Pre-LN Residual MLP（6ブロック・512次元）を MaskPPO（1,500万ステップ＝約12万局）および Batched Gumbel AlphaZero（6,400局）で学習。400局の直接対決では PPO が勝率 72.8%（greedy 76.2%、平均決着 28.93ラウンド vs AZ 30.78ラウンド）で上回ったため、PPO モデル同士の 1,000局（T=0.25）を分析した。
             </span>
             <span class="lang-en">
-              A simultaneous-action bidding card game (cards 1–15) with tie-cancellation rules. Pure deterministic strategies are easily exploited, making mixed-strategy learning and opponent hand-tracking essential.
+              Implemented all 90 development cards and 10 nobles in C++, training a 6-block 512-dim Pre-LN Residual MLP via MaskPPO (15M steps, ~120k games) and Batched Gumbel AlphaZero (6,400 games). In 400 head-to-head games, the 15M-step PPO won 72.8% (76.2% greedy, avg 28.93 vs. 30.78 rounds), so we analyzed 1,000 PPO self-play games.
             </span>
           </p>
         </div>
 
         <div class="report-block">
           <h3>
-            <span class="lang-ja">実験ポイント（記入枠）</span>
-            <span class="lang-en">Experimental Notes (Template)</span>
+            <span class="lang-ja">主な発見：先手有利ゼロ・王道「貴族1枚＋Lv3」・序盤3回予約の法則</span>
+            <span class="lang-en">Key Findings: Fair Turn Order, Noble + Lv3 Core &amp; Early 3-Reserve Rule</span>
           </h3>
-          <!-- 編集ポイント: ハゲタカの餌食で試したアルゴリズム（CFR / 自己対戦RL / LP等）や結果を書き換えてください -->
+          <div class="table-wrap">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th><span class="lang-ja">貴族 &times; Lv3購入</span><span class="lang-en">Nobles &times; Lv3</span></th>
+                  <th><span class="lang-ja">人数 (割合)</span><span class="lang-en">Count (Share)</span></th>
+                  <th><span class="lang-ja">勝率</span><span class="lang-en">Win Rate</span></th>
+                  <th><span class="lang-ja">平均VP</span><span class="lang-en">Mean VP</span></th>
+                  <th><span class="lang-ja">平均購入構成 (Lv1/2/3)</span><span class="lang-en">Avg Cards (Lv1/2/3)</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="lang-ja">貴族0 &times; Lv3なし</span><span class="lang-en">0 Noble &times; No Lv3</span></td><td>1,514 (37.9%)</td><td><strong>5.0%</strong></td><td>9.76</td><td>7.5 / 5.1 / 0.0</td></tr>
+                <tr><td><span class="lang-ja">貴族0 &times; Lv3あり</span><span class="lang-en">0 Noble &times; Lv3</span></td><td>1,374 (34.4%)</td><td>20.4%</td><td>12.33</td><td>7.8 / 4.0 / 1.2</td></tr>
+                <tr><td><span class="lang-ja">貴族1 &times; Lv3なし</span><span class="lang-en">1 Noble &times; No Lv3</span></td><td>390 (9.8%)</td><td>36.8%</td><td>13.93</td><td>8.9 / 5.7 / 0.0</td></tr>
+                <tr><td><strong><span class="lang-ja">貴族1 &times; Lv3あり</span><span class="lang-en">1 Noble &times; Lv3</span></strong></td><td>490 (12.3%)</td><td><strong>64.6%</strong></td><td><strong>15.51</strong></td><td>8.9 / 4.1 / 1.2</td></tr>
+                <tr><td><strong><span class="lang-ja">貴族2+ &times; Lv3あり</span><span class="lang-en">2+ Nobles &times; Lv3</span></strong></td><td>115 (2.9%)</td><td><strong>89.6%</strong></td><td><strong>17.02</strong></td><td>10.7 / 3.6 / 1.2</td></tr>
+              </tbody>
+            </table>
+          </div>
           <ul class="report-list">
             <li>
-              <span class="lang-ja"><strong>非推移的ダイナミクスと自己対戦</strong>：単一相手への過学習を防ぐためのポリシー・プール（自己対戦／集団学習）やエントロピー正則化の検証。</span>
-              <span class="lang-en"><strong>Self-Play &amp; Non-Transitivity</strong>: Evaluating policy pools and entropy regularization to prevent overfitting and achieve robust mixed strategies.</span>
+              <span class="lang-ja"><strong>手番順の不偏性：</strong>1番手 26.4% / 2番手 22.7% / 3番手 25.1% / 4番手 25.9% と差は 0.5pt で極めて公平。</span>
+              <span class="lang-en"><strong>Turn-Order Fairness</strong>: Win rates across seats 1–4 were 26.4% / 22.7% / 25.1% / 25.9%—statistically balanced.</span>
             </li>
             <li>
-              <span class="lang-ja"><strong>バッティング回避の振る舞い</strong>：高得点カードやマイナスカード出現時の確率分布の変化を分析。</span>
-              <span class="lang-en"><strong>Tie-Avoidance Behavior</strong>: Analyzing learned action probability distributions across high-value positive and negative point cards.</span>
-            </li>
-            <li>
-              <span class="lang-ja"><strong>観察された知見</strong>：<em>（ここに実験で得られた数値やグラフ・考察を追記予定）</em></span>
-              <span class="lang-en"><strong>Key Findings</strong>: <em>(To be updated with quantitative results, plots, and observations.)</em></span>
+              <span class="lang-ja"><strong>予約は「序盤の金トークン加速装置」：</strong>4,000人中3,999人が3回以上予約し、序盤（R1〜10）の約30%が予約だが、<strong>予約回収率はわずか 24.4%</strong>。一方で4回目以降の予約は手数ロスとなり勝率が 29.0%（&le;3回）&rarr; 21.6%（4回）&rarr; 8.9%（6回+）へ急落する。また「同色2枚取り」は全時間帯で 2.4〜3.2% に留まった。</span>
+              <span class="lang-en"><strong>Reserves as Early Gold Accelerators</strong>: 3,999/4,000 players reserved &ge;3 times (30% of R1–10 actions), yet only <strong>24.4%</strong> of reserved cards were actually bought. A 4th+ reserve causes tempo loss (win rate drops from 29.0% at &le;3 to 21.6% at 4 and 8.9% at 6+). Taking 2 of the same gem accounted for only 2.4–3.2% of actions.</span>
             </li>
           </ul>
+        </div>
+
+        <div class="fig-grid">
+          <figure class="report-fig">
+            <img src="assets/img/experiments/splendor/fig1_seat_advantage.png" alt="手番順ごとの勝率と平均得点" loading="lazy">
+            <figcaption><span class="lang-ja">手番順ごとの勝率・平均VP（先手有利ほぼなし）</span><span class="lang-en">Win rate &amp; VP by seat order</span></figcaption>
+          </figure>
+          <figure class="report-fig">
+            <img src="assets/img/experiments/splendor/fig2_nobles_vs_lv3.png" alt="貴族 vs Lv3 勝率比較" loading="lazy">
+            <figcaption><span class="lang-ja">貴族獲得数 &times; Lv3購入有無の勝率比較</span><span class="lang-en">Nobles &times; Lv3 purchase win-rate matrix</span></figcaption>
+          </figure>
+          <figure class="report-fig">
+            <img src="assets/img/experiments/splendor/fig3_reserve_curve.png" alt="予約回数ごとの勝率カーブ" loading="lazy">
+            <figcaption><span class="lang-ja">予約回数ごとの出現分布と勝率カーブ</span><span class="lang-en">Reserve count distribution &amp; win-rate curve</span></figcaption>
+          </figure>
+          <figure class="report-fig">
+            <img src="assets/img/experiments/splendor/fig4_card_mix_and_phase.png" alt="時間帯別アクション比率" loading="lazy">
+            <figcaption><span class="lang-ja">勝者vs敗者の構成比較と時間帯別アクション比率</span><span class="lang-en">Card mix &amp; phase-by-phase action distribution</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           EXP-04: Hol's der Geier (5-Player)
+      ========================================================= -->
+      <section id="vulture" class="section report">
+        <div class="report-head">
+          <span class="report-id">EXP-04 &middot; 2026.12</span>
+          <span class="report-meta">
+            <span class="lang-ja">5人戦・同時手番 / C++ 133万step/s / 7卓&times;5,000局評価</span>
+            <span class="lang-en">5-Player Simultaneous / C++ 1.33M steps/s / 5,000 games &times; 7 tables</span>
+          </span>
+        </div>
+
+        <h2>
+          <span class="lang-ja">『ハゲタカの餌食』5人戦：「GTO（均衡） vs エクスプロイト vs オンライン適応AI」</span>
+          <span class="lang-en">Hol&apos;s der Geier (5P): GTO Equilibrium vs. Exploiter vs. Online Adaptive Meta-AI</span>
+        </h2>
+
+        <div class="report-block">
+          <h3>
+            <span class="lang-ja">実験設計：3種類の強化学習AIによる総当たり</span>
+            <span class="lang-en">Experimental Design: 3 Types of RL Agents</span>
+          </h3>
+          <p>
+            <span class="lang-ja">
+              毎秒133万ステップの C++ シミュレータ上で、<strong>① GTO AI（Fictitious Self-Play）</strong>、<strong>② 仮想人間タイプ別の専用 Exploiter AI（4種）</strong>、<strong>③ 試合中の出し札履歴（公開情報のみ）から相手を見抜いて自動で搾取モードへ切り替えるオンライン適応 Meta-AI</strong> を構築し、7種類の卓で各 5,000局（期待勝率 20.0%）を評価した。
+            </span>
+            <span class="lang-en">
+              Using a 1.33M steps/s C++ simulator for 5-player simultaneous bidding (expected win rate 20.0%), we compared: (1) <strong>GTO AI</strong> via Fictitious Self-Play, (2) 4 specialized <strong>Exploiter AIs</strong> against archetype opponents, and (3) an <strong>Online Adaptive Meta-AI</strong> that infers opponent types from public round history alone.
+            </span>
+          </p>
+        </div>
+
+        <div class="report-block">
+          <h3>
+            <span class="lang-ja">発見：混合人間卓では GTO ですら負け越し（17.8%）、オンライン適応AIは全7卓で上回る</span>
+            <span class="lang-en">Results: GTO Loses in Mixed Tables (17.8%), While Meta-AI Leads All 7 Tables</span>
+          </h3>
+          <div class="table-wrap">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th><span class="lang-ja">対戦相手の卓（他4人）</span><span class="lang-en">Opponent Table (4 others)</span></th>
+                  <th>GTO AI</th>
+                  <th><strong><span class="lang-ja">オンライン適応 Meta-AI</span><span class="lang-en">Adaptive Meta-AI</span></strong></th>
+                  <th><span class="lang-ja">専用Exploiter</span><span class="lang-en">Oracle Exploiter</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="lang-ja">4&times; 強欲マン</span><span class="lang-en">4&times; Greedy</span></td><td>70.4%</td><td><strong>82.6%</strong></td><td>91.6%</td></tr>
+                <tr><td><span class="lang-ja">4&times; 温存マン</span><span class="lang-en">4&times; Hoarder</span></td><td>70.9%</td><td><strong>95.1%</strong></td><td>97.5%</td></tr>
+                <tr><td><span class="lang-ja">4&times; マイナス回避マン</span><span class="lang-en">4&times; Risk-Averse</span></td><td>68.3%</td><td><strong>98.3%</strong></td><td>99.8%</td></tr>
+                <tr><td><span class="lang-ja">4&times; 逆張りマン</span><span class="lang-en">4&times; Contrarian</span></td><td>70.8%</td><td><strong>95.4%</strong></td><td>97.6%</td></tr>
+                <tr><td><span class="lang-ja">4&times; ランダム</span><span class="lang-en">4&times; Random</span></td><td>42.1%</td><td><strong>62.8%</strong></td><td>—</td></tr>
+                <tr><td><strong><span class="lang-ja">混合卓（4種ミックス）</span><span class="lang-en">Mixed Human Table</span></strong></td><td><strong>17.8%</strong></td><td><strong>37.5%</strong> (2.1&times;)</td><td>—</td></tr>
+                <tr><td><strong><span class="lang-ja">4&times; GTO均衡卓</span><span class="lang-en">4&times; GTO Table</span></strong></td><td>20.1%</td><td><strong>22.2%</strong></td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="report-list">
+            <li>
+              <span class="lang-ja"><strong>GTO 戦略の骨格：</strong><code>8〜11</code> はマイナスカード（<code>-5〜-3</code>）の防衛専用に特化し、<code>+3〜+10</code> は「高札（<code>12〜15</code>）で戦う」か「<code>1〜7</code> で捨てる」かに二極化（<code>+10</code> に <code>15</code> を出す確率は 22% のみ）。</span>
+              <span class="lang-en"><strong>GTO Structure</strong>: Mid cards <code>8–11</code> are dedicated exclusively to defending negative cards (<code>-5</code> to <code>-3</code>), while positive cards split between <code>12–15</code> bids and <code>1–7</code> dumps (<code>15</code> on <code>+10</code> is only 22%).</span>
+            </li>
+            <li>
+              <span class="lang-ja"><strong>過学習の罠と適応の強さ：</strong>強欲専用 Exploiter は強欲卓で 90.9% 勝つ一方、GTO 卓では <strong>4.3%</strong> まで崩壊する。オンライン適応 Meta-AI は混合卓で <strong>37.5%</strong>、GTO 卓でも <strong>22.2%</strong> で勝ち越した。</span>
+              <span class="lang-en"><strong>Overfitting Trap vs. Adaptation</strong>: A pure Greedy Exploiter wins 90.9% against greedy opponents but collapses to <strong>4.3%</strong> against GTO. The Adaptive Meta-AI achieves <strong>37.5%</strong> in mixed tables and <strong>22.2%</strong> even against 4&times; GTO.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="fig-grid">
+          <figure class="report-fig">
+            <img src="assets/img/experiments/vulture/fig1_gto_vs_meta_vs_exploit.png" alt="GTO vs オンライン適応AI vs 専用Exploiter 勝率比較" loading="lazy">
+            <figcaption><span class="lang-ja">7種類の卓における GTO / 適応 Meta-AI / 専用Exploiter 勝率比較</span><span class="lang-en">Win-rate comparison across 7 opponent tables</span></figcaption>
+          </figure>
+          <figure class="report-fig">
+            <img src="assets/img/experiments/vulture/fig2_gto_heatmap.png" alt="5人戦GTO混合戦略ヒートマップ" loading="lazy">
+            <figcaption><span class="lang-ja">5人戦 GTO（ナッシュ均衡近似）混合戦略ヒートマップ</span><span class="lang-en">5-player GTO mixed-strategy heatmap</span></figcaption>
+          </figure>
+          <figure class="report-fig">
+            <img src="assets/img/experiments/vulture/fig3_exploit_heatmaps.png" alt="エクスプロイト差分ヒートマップ" loading="lazy">
+            <figcaption><span class="lang-ja">対強欲マン・対マイナス回避マンのエクスプロイト差分</span><span class="lang-en">Exploit strategy shifts vs. Greedy &amp; Risk-Averse tables</span></figcaption>
+          </figure>
+          <figure class="report-fig">
+            <img src="assets/img/experiments/vulture/fig4_overfitting_and_adaptation.png" alt="過学習の罠とオンライン適応スコア差" loading="lazy">
+            <figcaption><span class="lang-ja">専用Exploiterの過学習リスクとオンライン適応のスコア差推移</span><span class="lang-en">Exploiter overfitting trap &amp; online adaptation curve</span></figcaption>
+          </figure>
         </div>
       </section>
     </main>
@@ -291,6 +479,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/main.js?v=14"></script>
+  <script src="assets/js/main.js?v=15"></script>
 </body>
 </html>
