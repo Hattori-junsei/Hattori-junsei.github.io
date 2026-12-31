@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=13">
+  <link rel="stylesheet" href="assets/css/style.css?v=14">
 </head>
 <body data-lang="ja">
   <div class="page">
@@ -37,8 +37,12 @@
           <span class="lang-ja">制作物</span>
           <span class="lang-en">Projects</span>
         </a>
+        <a href="experiments.html">
+          <span class="lang-ja">実験ノート</span>
+          <span class="lang-en">Experiments</span>
+        </a>
         <a href="about.html">
-          <span class="lang-ja">自己紹介・経歴</span>
+          <span class="lang-ja">自己紹介</span>
           <span class="lang-en">About</span>
         </a>
         <button type="button" id="lang-toggle" class="lang-btn" aria-label="Switch language">
@@ -250,6 +254,29 @@
         </div>
       </section>
 
+      <!-- Experiments summary -->
+      <section class="section">
+        <div class="section-head">
+          <h2>
+            <span class="lang-ja">実験ノート</span>
+            <span class="lang-en">Experiments</span>
+          </h2>
+          <a href="experiments.html" class="section-more">
+            <span class="lang-ja">レポート一覧 &rarr;</span>
+            <span class="lang-en">All reports &rarr;</span>
+          </a>
+        </div>
+
+        <p class="prose-compact">
+          <span class="lang-ja">
+            『エドラの祭司』『アズール』『ハゲタカの餌食』などのボードゲームを題材に、強化学習（MaskPPO / Gumbel AlphaZero）・C++高速化・同時手番の混合戦略最適化に関する実験ログをまとめています。
+          </span>
+          <span class="lang-en">
+            Experimental reports on board game AI and optimization—covering The Druids of Edora, Azul, and Raj (Hol&apos;s der Geier) with MaskPPO, Gumbel AlphaZero, C++17 simulation, and mixed-strategy learning.
+          </span>
+        </p>
+      </section>
+
       <!-- Directory / About summary -->
       <section class="section">
         <div class="section-head">
@@ -282,6 +309,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/main.js?v=13"></script>
+  <script src="assets/js/main.js?v=14"></script>
 </body>
 </html>

@@ -524,6 +524,107 @@ a:hover {
   color: #9f2d2d;
 }
 
+/* Experiment Reports */
+.toc-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 20px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+.report-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.report-id {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.report-meta {
+  color: var(--text-muted);
+}
+
+.report h2 {
+  margin-bottom: 20px;
+}
+
+.report-block + .report-block {
+  margin-top: 20px;
+}
+
+.report-block h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.report-block p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+}
+
+.report-list {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+}
+
+.report-list strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 8px;
+}
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.report-table th,
+.report-table td {
+  padding: 9px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+}
+
+.report-table th {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--highlight-bg);
+}
+
+.report-table td {
+  color: var(--text-secondary);
+}
+
+.report-table td:first-child {
+  color: var(--text);
+  font-weight: 500;
+}
+
 /* Toast */
 .toast {
   position: fixed;

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>実験ノート — 服部 隼世 / Junsei Hattori</title>
+  <meta name="description" content="服部 隼世 (Junsei Hattori) によるボードゲームAI・強化学習・最適化の実験レポート集（エドラの祭司・アズール・ハゲタカの餌食）">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hattori-junsei.github.io/experiments.html">
+  <meta property="og:title" content="実験ノート — 服部 隼世 / Junsei Hattori">
+  <meta property="og:description" content="エドラの祭司・アズール・ハゲタカの餌食など、ボードゲームの強化学習・最適化実験レポート。">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=14">
+</head>
+<body data-lang="ja">
+  <div class="page">
+    <header class="site-header">
+      <a href="index.html" class="site-title">
+        <span class="lang-ja">服部 隼世</span>
+        <span class="lang-en">Junsei Hattori</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">
+          <span class="lang-ja">トップ</span>
+          <span class="lang-en">Home</span>
+        </a>
+        <a href="research.html">
+          <span class="lang-ja">研究・発表</span>
+          <span class="lang-en">Research</span>
+        </a>
+        <a href="projects.html">
+          <span class="lang-ja">制作物</span>
+          <span class="lang-en">Projects</span>
+        </a>
+        <a href="experiments.html" class="nav-active" aria-current="page">
+          <span class="lang-ja">実験ノート</span>
+          <span class="lang-en">Experiments</span>
+        </a>
+        <a href="about.html">
+          <span class="lang-ja">自己紹介</span>
+          <span class="lang-en">About</span>
+        </a>
+        <button type="button" id="lang-toggle" class="lang-btn" aria-label="Switch language">
+          <span class="lang-ja">EN</span>
+          <span class="lang-en">日本語</span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-intro">
+        <h1>
+          <span class="lang-ja">実験ノート</span>
+          <span class="lang-en">Experiments &amp; Reports</span>
+        </h1>
+        <p class="summary">
+          <span class="lang-ja">
+            ボードゲームを題材にした強化学習・探索・最適化の実験ログとレポートです。ゲームごとの構造的な難しさ（多人数戦・同時手番・不完全情報・組み合わせ最適化）に対して、シミュレータ設計から学習手法の比較・定量評価までをまとめています。
+          </span>
+          <span class="lang-en">
+            Experimental logs and technical reports on reinforcement learning, search, and optimization for board games—covering simulator engineering, algorithmic trade-offs, and quantitative evaluations across multi-player and imperfect-information settings.
+          </span>
+        </p>
+
+        <nav class="toc-links" aria-label="Experiment index">
+          <a href="#edora">
+            <span class="lang-ja">01. エドラの祭司</span>
+            <span class="lang-en">01. The Druids of Edora</span>
+          </a>
+          <a href="#azul">
+            <span class="lang-ja">02. アズール</span>
+            <span class="lang-en">02. Azul</span>
+          </a>
+          <a href="#raj">
+            <span class="lang-ja">03. ハゲタカの餌食</span>
+            <span class="lang-en">03. Raj (Hol&apos;s der Geier)</span>
+          </a>
+        </nav>
+      </section>
+
+      <!-- 01. The Druids of Edora -->
+      <section id="edora" class="section report">
+        <div class="report-head">
+          <span class="report-id">EXP-01 &middot; 2026</span>
+          <span class="report-meta">
+            <span class="lang-ja">4人戦 / MaskPPO &middot; Gumbel AlphaZero &middot; C++17</span>
+            <span class="lang-en">4-Player / MaskPPO &middot; Gumbel AlphaZero &middot; C++17</span>
+          </span>
+        </div>
+
+        <h2>
+          <span class="lang-ja">エドラの祭司（The Druids of Edora）の学習・高速化実験</span>
+          <span class="lang-en">The Druids of Edora: RL &amp; High-Speed Simulation</span>
+        </h2>
+
+        <div class="report-block">
+          <h3>
+            <span class="lang-ja">対象と課題</span>
+            <span class="lang-en">Problem Setting</span>
+          </h3>
+          <p>
+            <span class="lang-ja">
+              4人戦かつ複雑なリソース管理・配置要素を持つ中〜重量級ボードゲーム。多人数戦ゆえの報酬の遅延や非定常性に加え、フェーズごとに大きく変化する合法手制約（Action Masking）と、1ゲームあたりの長いロールアウト時間が学習のボトルネックとなる。
+            </span>
+            <span class="lang-en">
+              A 4-player strategy board game involving multi-phase resource management and placement. Key challenges include delayed multi-agent rewards, phase-dependent legal action constraints (Action Masking), and rollout throughput bottlenecks.
+            </span>
+          </p>
+        </div>
+
+        <div class="report-block">
+          <h3>
+            <span class="lang-ja">実装・最適化のアプローチ</span>
+            <span class="lang-en">Approach &amp; Engineering</span>
+          </h3>
+          <!-- 編集ポイント: 実験で工夫した条件やハイパーパラメータ等を追記してください -->
+          <ul class="report-list">
+            <li>
+              <span class="lang-ja"><strong>シミュレータ高速化</strong>：Python リファレンス実装（厳密なルール検証用）と並行し、OpenMP 並列の C++17 コア（<code>libedora.so</code>）を構築してロールアウトを高速化。</span>
+              <span class="lang-en"><strong>Simulator Acceleration</strong>: Built an OpenMP-parallel C++17 core (<code>libedora.so</code>) alongside a Python reference engine verified by rule-consistency unit tests.</span>
+            </li>
+            <li>
+              <span class="lang-ja"><strong>モデル構造</strong>：24&times;24 エッジバイアス付き 6層 <code>EdoraGraphTransformer</code> により、盤面ノード間の関係性と 57 トークン観測をエンコード。</span>
+              <span class="lang-en"><strong>Architecture</strong>: Encoded board relationships and 57-token observations using a 6-layer <code>EdoraGraphTransformer</code> with 24&times;24 edge biases.</span>
+            </li>
+            <li>
+              <span class="lang-ja"><strong>2段階学習</strong>：Phase 1 の MaskPPO で基礎方策を獲得した後、Phase 2 の Batched Gumbel AlphaZero へウォームスタート接続。</span>
+              <span class="lang-en"><strong>Two-Phase Training</strong>: Warm-started Phase 2 Batched Gumbel AlphaZero from Phase 1 MaskPPO checkpoints.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="report-block">
+          <h3>
+            <span class="lang-ja">実験結果・比較（記入枠）</span>
+            <span class="lang-en">Results &amp; Benchmarks (Template)</span>
+          </h3>
+          <!-- 編集ポイント: 実測したステップ/秒や勝率・平均スコアを入れてください -->
+          <div class="table-wrap">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th><span class="lang-ja">構成 / 手法</span><span class="lang-en">Configuration</span></th>
+                  <th><span class="lang-ja">スループット</span><span class="lang-en">Throughput</span></th>
+                  <th><span class="lang-ja">評価指標（対ランダム等）</span><span class="lang-en">Evaluation</span></th>
+                  <th><span class="lang-ja">メモ</span><span class="lang-en">Notes</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Python Sim + MaskPPO</td>
+                  <td>TBD</td>
+                  <td>TBD</td>
+                  <td><span class="lang-ja">ベースライン検証用</span><span class="lang-en">Baseline verification</span></td>
+                </tr>
+                <tr>
+                  <td>C++17 (OpenMP) + MaskPPO</td>
+                  <td>TBD</td>
+                  <td>TBD</td>
+                  <td><span class="lang-ja">Phase 1 本学習</span><span class="lang-en">Phase 1 training</span></td>
+                </tr>
+                <tr>
+                  <td>Batched Gumbel AlphaZero</td>
+                  <td>TBD</td>
+                  <td>TBD</td>
+                  <td><span class="lang-ja">Phase 2（ウォームスタート）</span><span class="lang-en">Phase 2 warm-start</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. Azul -->
+      <section id="azul" class="section report">
+        <div class="report-head">
+          <span class="report-id">EXP-02 &middot; 2026</span>
+          <span class="report-meta">
+            <span class="lang-ja">2〜4人戦 / タイルドラフト・組み合わせ最適化</span>
+            <span class="lang-en">2–4 Players / Tile Drafting &amp; Combinatorial Optimization</span>
+          </span>
+        </div>
+
+        <h2>
+          <span class="lang-ja">アズール（Azul）の探索・方策最適化実験</span>
+          <span class="lang-en">Azul: Tile Drafting &amp; Policy Optimization</span>
+        </h2>
+
+        <div class="report-block">
+          <h3>
+            <span class="lang-ja">対象と課題</span>
+            <span class="lang-en">Problem Setting</span>
+          </h3>
+          <p>
+            <span class="lang-ja">
+              工場ディスプレイからのタイル取得とパターンライン配置の最適化を行うゲーム。完全情報でありながら「相手の欲しいタイルを奪う／マイナス点を押し付ける」インタラクションが強く、終盤の完成ボーナスを見越した先読みと盤面評価が重要になる。
+            </span>
+            <span class="lang-en">
+              A tile-drafting and pattern-building game. Despite being perfect-information, strong opponent interaction (denying tiles and forcing floor-line penalties) requires lookahead that balances immediate scoring with end-game row/column/color bonuses.
+            </span>
+          </p>
+        </div>
+
+        <div class="report-block">
+          <h3>
+            <span class="lang-ja">実験ポイント（記入枠）</span>
+            <span class="lang-en">Experimental Notes (Template)</span>
+          </h3>
+          <!-- 編集ポイント: アズールで試した探索手法・評価関数・RLの結果を書き換えてください -->
+          <ul class="report-list">
+            <li>
+              <span class="lang-ja"><strong>状態・行動表現</strong>：工場・中央場・各プレイヤーの壁面とマイナス列のエンコーディング設計。</span>
+              <span class="lang-en"><strong>State &amp; Action Representation</strong>: Encoding factory displays, center pool, pattern lines, wall states, and floor penalties.</span>
+            </li>
+            <li>
+              <span class="lang-ja"><strong>探索 vs 学習の比較</strong>：ヒューリスティック評価・MCTS・強化学習方策の勝率・平均得点差の比較実験。</span>
+              <span class="lang-en"><strong>Search vs. Learning</strong>: Comparing heuristic evaluation, MCTS, and RL policies on win rate and score margin.</span>
+            </li>
+            <li>
+              <span class="lang-ja"><strong>観察された知見</strong>：<em>（ここに実験で得られた具体的な知見や失敗例を追記予定）</em></span>
+              <span class="lang-en"><strong>Key Findings</strong>: <em>(To be updated with concrete experimental findings and ablation results.)</em></span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 03. Raj (Hol's der Geier) -->
+      <section id="raj" class="section report">
+        <div class="report-head">
+          <span class="report-id">EXP-03 &middot; 2026</span>
+          <span class="report-meta">
+            <span class="lang-ja">同時手番・不完全情報 / 混合戦略・ゲーム理論</span>
+            <span class="lang-en">Simultaneous Move &amp; Imperfect Information / Mixed Strategy</span>
+          </span>
+        </div>
+
+        <h2>
+          <span class="lang-ja">ハゲタカの餌食（Raj）における同時手番・混合戦略実験</span>
+          <span class="lang-en">Raj (Hol&apos;s der Geier): Simultaneous-Move Strategy Optimization</span>
+        </h2>
+
+        <div class="report-block">
+          <h3>
+            <span class="lang-ja">対象と課題</span>
+            <span class="lang-en">Problem Setting</span>
+          </h3>
+          <p>
+            <span class="lang-ja">
+              全員が同時に手札（1〜15）を出し合い、バッティング（同数値相殺）ルールのもとで得点カードを取り合う心理戦ゲーム。単純な期待値最大化や決定論的方策では相手に読まれて搾取されるため、相手の残札分布を踏まえた混合戦略の学習・近似が鍵となる。
+            </span>
+            <span class="lang-en">
+              A simultaneous-action bidding card game (cards 1–15) with tie-cancellation rules. Pure deterministic strategies are easily exploited, making mixed-strategy learning and opponent hand-tracking essential.
+            </span>
+          </p>
+        </div>
+
+        <div class="report-block">
+          <h3>
+            <span class="lang-ja">実験ポイント（記入枠）</span>
+            <span class="lang-en">Experimental Notes (Template)</span>
+          </h3>
+          <!-- 編集ポイント: ハゲタカの餌食で試したアルゴリズム（CFR / 自己対戦RL / LP等）や結果を書き換えてください -->
+          <ul class="report-list">
+            <li>
+              <span class="lang-ja"><strong>非推移的ダイナミクスと自己対戦</strong>：単一相手への過学習を防ぐためのポリシー・プール（自己対戦／集団学習）やエントロピー正則化の検証。</span>
+              <span class="lang-en"><strong>Self-Play &amp; Non-Transitivity</strong>: Evaluating policy pools and entropy regularization to prevent overfitting and achieve robust mixed strategies.</span>
+            </li>
+            <li>
+              <span class="lang-ja"><strong>バッティング回避の振る舞い</strong>：高得点カードやマイナスカード出現時の確率分布の変化を分析。</span>
+              <span class="lang-en"><strong>Tie-Avoidance Behavior</strong>: Analyzing learned action probability distributions across high-value positive and negative point cards.</span>
+            </li>
+            <li>
+              <span class="lang-ja"><strong>観察された知見</strong>：<em>（ここに実験で得られた数値やグラフ・考察を追記予定）</em></span>
+              <span class="lang-en"><strong>Key Findings</strong>: <em>(To be updated with quantitative results, plots, and observations.)</em></span>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span class="secret-trigger">&copy; 2026 Junsei Hattori</span>
+      <span class="footer-updated">Updated Dec 2026 <span class="secret-hint secret-trigger" title="hint: type 'poker' or tap 5 times">♠</span></span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/main.js?v=14"></script>
+</body>
+</html>
